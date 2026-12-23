@@ -94,7 +94,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </head>
 <body>
 <div id="app" class="menu">
-  <div id="load">3D орчин ачаалж байна…</div>
+  <div id="load">3D дайчдыг ачаалж байна…</div>
   <div class="top hud">
     <div class="hp"><b id="n1">—</b><div class="bar"><u id="t1"></u><i id="h1"></i></div><div class="meta"><div class="pips" id="w1"><s></s><s></s></div><div class="sp" id="s1"><i></i></div></div></div>
     <div id="time">60</div>
@@ -181,6 +181,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/fflate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FBXLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -411,11 +414,159 @@ function makeFighter(cf) {
   return { root, hips, spine, head, neck, cape, sash, mats, stars, armL: arm(1), armR: arm(-1), legL: leg(1), legR: leg(-1) };
 }
 
+function buildHeadGear(cf, M, mats, head) {
+  head.add(new THREE.Mesh(new THREE.SphereGeometry(.122, 18, 10, 0, Math.PI * 2, 0, Math.PI * .55), M.plate));
+  if (cf.helm === 'spike') {
+    const sp = new THREE.Mesh(new THREE.ConeGeometry(.05, .2, 10), M.trim); sp.position.y = .18; head.add(sp);
+    const pl = new THREE.Mesh(new THREE.ConeGeometry(.03, .28, 6), std(cf.plume, .9)); pl.position.set(0, .34, -.04); pl.rotation.x = .35; head.add(pl);
+    const brim = new THREE.Mesh(new THREE.TorusGeometry(.125, .016, 6, 24), M.trim); brim.rotation.x = Math.PI / 2; brim.position.y = .02; head.add(brim);
+  } else if (cf.helm === 'crest') {
+    for (const sx of [-1, 1]) { const w = new THREE.Mesh(new THREE.BoxGeometry(.012, .09, .26), M.trim); w.position.set(sx * .1, .1, -.08); w.rotation.set(-.55, 0, sx * -.3); head.add(w); }
+    const fe = new THREE.Mesh(new THREE.ConeGeometry(.025, .36, 6), std(cf.plume, .9)); fe.position.set(0, .2, -.14); fe.rotation.x = -1.1; head.add(fe);
+    const ridge = new THREE.Mesh(new THREE.BoxGeometry(.02, .04, .26), M.trim); ridge.position.set(0, .12, -.01); head.add(ridge);
+  } else if (cf.helm === 'hood') {
+    const hood = new THREE.Mesh(new THREE.SphereGeometry(.15, 18, 12, Math.PI * .25, Math.PI * 1.5, 0, Math.PI * .7), M.fur); hood.rotation.y = Math.PI; head.add(hood);
+    for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.ConeGeometry(.04, .12, 4), M.fur); e.position.set(sx * .07, .15, -.02); e.rotation.z = sx * -.25; head.add(e); }
+  } else {
+    const crown = new THREE.Mesh(new THREE.ConeGeometry(.12, .3, 12), M.trim); crown.position.y = .2; head.add(crown);
+    const furB = new THREE.Mesh(new THREE.TorusGeometry(.13, .04, 8, 20), M.fur); furB.rotation.x = Math.PI / 2; furB.position.y = .07; head.add(furB);
+    const knob = ball(.03, std(cf.plume, .6)); knob.position.y = .37; head.add(knob);
+    for (const sx of [-1, 1]) { const t = seg(.3, .012, .006, std(cf.plume, .8)); t.position.set(sx * .03, .36, -.03); t.rotation.set(-.6, 0, sx * .5); head.add(t); }
+  }
+  const aventM = std(cf.plate, .5, .6, { side: THREE.DoubleSide }); mats.push(aventM);
+  const avent = new THREE.Mesh(new THREE.CylinderGeometry(.115, .14, .11, 16, 1, true, Math.PI * .55, Math.PI * .9), aventM); avent.position.y = -.075; head.add(avent);
+  const mask = new THREE.Mesh(new THREE.SphereGeometry(.118, 20, 14, -Math.PI * .42, Math.PI * .84, Math.PI * .2, Math.PI * .58), M.mask);
+  mask.rotation.y = Math.PI / 2; mask.position.z = .012; mask.scale.set(1, 1.08, 1.06); head.add(mask);
+  const slitM = new THREE.MeshBasicMaterial({ color: L(cf.eyes) });
+  for (const sx of [-1, 1]) { const sl = new THREE.Mesh(new THREE.BoxGeometry(.045, .011, .02), slitM); sl.position.set(sx * .04, .015, .118); sl.rotation.z = sx * .18; head.add(sl); }
+  { const brow = new THREE.Mesh(new THREE.BoxGeometry(.13, .012, .02), M.trim); brow.position.set(0, .045, .122); head.add(brow); const rg = new THREE.Mesh(new THREE.BoxGeometry(.012, .07, .02), M.trim); rg.position.set(0, -.015, .128); head.add(rg); }
+}
+let HUMAN = null;
+function loadHuman() {
+  return new Promise(res => {
+    if (!THREE.FBXLoader || !THREE.SkeletonUtils) return res(null);
+    const to = setTimeout(() => res(null), 25000);
+    try {
+      new THREE.FBXLoader().load('models/human.fbx', o => {
+        try {
+          let sk = null; o.traverse(c => { if (c.isSkinnedMesh) sk = c; });
+          sk.skeleton.pose(); { const hb = o.getObjectByName('Hips'), k = hb.scale.x; if (Math.abs(k - 1) > .01) { hb.scale.setScalar(1); hb.position.divideScalar(k); } } o.updateMatrixWorld(true);
+          { const g = sk.geometry, uv = g.attributes.uv, si = g.attributes.skinIndex.array, sw = g.attributes.skinWeight.array, bones = sk.skeleton.bones;
+            const band = n => /ForeArm$|Arm$|Shoulder$/.test(n) ? .375 : /UpLeg$|Leg$/.test(n) ? .14 : /Foot$|Toe/.test(n) ? .562 : -1;
+            for (let i = 0; i < uv.count; i++) { let best = 0, bw = -1; for (let k = 0; k < 4; k++) if (sw[i * 4 + k] > bw) { bw = sw[i * 4 + k]; best = si[i * 4 + k]; } const v = band(bones[best].name); if (v >= 0) uv.setY(i, v); }
+            uv.needsUpdate = true; }
+          const box = new THREE.Box3().setFromBufferAttribute(sk.geometry.attributes.position).applyMatrix4(sk.matrixWorld);
+          clearTimeout(to); res({ tpl: o, s: 1.74 / (box.max.y - box.min.y) });
+        } catch (e) { clearTimeout(to); res(null); }
+      }, undefined, () => { clearTimeout(to); res(null); });
+    } catch (e) { clearTimeout(to); res(null); }
+  });
+}
+function rootQ(o, root, out) { out.identity(); const ch = []; for (let p = o; p && p !== root; p = p.parent) ch.push(p); for (let i = ch.length - 1; i >= 0; i--) out.multiply(ch[i].quaternion); return out; }
+function paletteTex(cf) {
+  const t = cvsTex(8, 64, (c, w, h) => { let y = 0; for (const [col, f] of [[cf.skin || '#b98560', .188], ['#16110f', .156], ['#17110d', .188], [cf.cloth, .188], [cf.cloth2, .28]]) { c.fillStyle = col; c.fillRect(0, Math.floor(y * h), w, Math.ceil(f * h) + 1); y += f; } });
+  t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; return t;
+}
+function between(a, b, r1, r2, m, sides = 12) { const d = new THREE.Vector3().subVectors(b, a), len = d.length(); const me = new THREE.Mesh(new THREE.CylinderGeometry(r2, r1, len, sides), m); me.position.copy(a).addScaledVector(d, .5); me.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return me; }
+function boneBoxes(sk) {
+  const pa = sk.geometry.attributes.position, si = sk.geometry.attributes.skinIndex.array, sw = sk.geometry.attributes.skinWeight.array, boxes = {}, v = new THREE.Vector3();
+  for (let i = 0; i < pa.count; i++) { let best = 0, bw = -1; for (let k = 0; k < 4; k++) if (sw[i * 4 + k] > bw) { bw = sw[i * 4 + k]; best = si[i * 4 + k]; } const n = sk.skeleton.bones[best].name; v.fromBufferAttribute(pa, i).applyMatrix4(sk.matrixWorld); (boxes[n] = boxes[n] || new THREE.Box3()).expandByPoint(v); }
+  return boxes;
+}
+function makeFighterModel(cf) {
+  const M = { cloth: std(cf.cloth, .85), cloth2: std(cf.cloth2, .85), plate: std(cf.plate, .38, .75), leather: std(cf.leather, .7, .05), skin: std('#b88a66', .6), mask: std(cf.mask, .3, cf.maskMetal), trim: std(cf.trim, .4, .6), dark: std('#151110', .8), fur: std(cf.fur, 1) };
+  const mats = Object.values(M);
+  const root = grp(), hips = grp(0, 1, 0); root.add(hips);
+  const spine = grp(0, .05, 0); hips.add(spine);
+  const neck = grp(0, .52, 0); spine.add(neck);
+  const head = grp(0, .14, 0); neck.add(head);
+  const arm = sx => { const sh = grp(sx * .25, .43, 0); spine.add(sh); const el = grp(0, -.3, 0); sh.add(el); const hand = grp(0, -.31, 0); el.add(hand); return { sh, el, hand }; };
+  const leg = sx => { const hp = grp(sx * .1, -.04, 0); hips.add(hp); const kn = grp(0, -.45, 0); hp.add(kn); const ft = grp(0, -.43, 0); kn.add(ft); const toe = grp(0, -.03, .17); ft.add(toe); return { hp, kn, ft, toe }; };
+  const armL = arm(1), armR = arm(-1), legL = leg(1), legR = leg(-1);
+  const mc = THREE.SkeletonUtils.clone(HUMAN.tpl);
+  mc.scale.setScalar(HUMAN.s); mc.rotation.y = -Math.PI / 2; root.add(mc);
+  let sk = null; mc.traverse(o => { if (o.isSkinnedMesh) sk = o; });
+  const bodyM = new THREE.MeshStandardMaterial({ map: paletteTex(cf), roughness: .82, skinning: true });
+  sk.material = bodyM; sk.castShadow = true; sk.frustumCulled = false; mats.push(bodyM);
+  root.updateMatrixWorld(true);
+  const B = n => mc.getObjectByName(n), P = n => B(n).getWorldPosition(new THREE.Vector3());
+  if (!HUMAN.boxes) HUMAN.boxes = boneBoxes(sk);
+  const BX = HUMAN.boxes, bx = n => BX[n] || new THREE.Box3(P(n), P(n));
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const att = (boneName, build) => { const g = new THREE.Group(); build(g); mergeKids(g); B(boneName).attach(g); return g; };
+  // head gear
+  { const hb = bx('Head'), c = hb.getCenter(new THREE.Vector3()), sz = hb.getSize(new THREE.Vector3());
+    const hg = new THREE.Group(); buildHeadGear(cf, M, mats, hg); const hk = Math.max(sz.x, sz.z) / .228; hg.position.copy(c); hg.position.y += sz.y * .06; hg.scale.set(hk, hk * 1.05, hk); mergeKids(hg); B('Head').attach(hg); }
+  const hipB = bx('Hips'), spB = bx('Spine'), chB = bx('Spine2');
+  const wy = P('Spine').y - .015, rx = Math.max(hipB.max.x, -hipB.min.x, spB.max.x, -spB.min.x) + .018, rz = Math.max(hipB.max.z, -hipB.min.z) + .018, cz = (hipB.max.z + hipB.min.z) / 2;
+  att('Hips', g => {
+    const belt = new THREE.Mesh(new THREE.TorusGeometry(1, .032 / rx, 8, 28), M.leather); belt.rotation.x = Math.PI / 2; belt.scale.set(rx, rz, rx); belt.position.set(0, wy, cz); g.add(belt);
+    const buckle = new THREE.Mesh(new THREE.BoxGeometry(.075, .065, .022), M.trim); buckle.position.set(0, wy, cz + rz + .01); g.add(buckle);
+    const skirtM = std(cf.cloth, .85, 0, { side: THREE.DoubleSide }); mats.push(skirtM);
+    const sk2 = new THREE.Mesh(new THREE.CylinderGeometry(1, 1.32, .42, 22, 1, true, .55, Math.PI * 2 - 1.1), skirtM); sk2.scale.set(rx, 1, rz); sk2.position.set(0, wy - .23, cz); g.add(sk2);
+    for (let r = 0; r < 3; r++) for (let k = -4; k <= 4; k++) { const an = Math.PI + k * .36, f = 1.06 + r * .1, pl = new THREE.Mesh(new THREE.BoxGeometry(.07, .085, .014), M.plate); pl.position.set(Math.sin(an) * rx * f, wy - .07 - r * .1, cz + Math.cos(an) * rz * f); pl.rotation.set(Math.cos(an) * -.22, an, Math.sin(an) * .22); g.add(pl); }
+  });
+  const sashP = new THREE.Group(); sashP.position.set(-.07, wy, cz - rz - .01);
+  const sashM = std(cf.trim2, .8, 0, { side: THREE.DoubleSide }); mats.push(sashM);
+  const sash = new THREE.Mesh(new THREE.PlaneGeometry(.11, .5), sashM); sash.geometry.translate(0, -.25, 0); sash.castShadow = true; sashP.add(sash); B('Hips').attach(sashP);
+  const cx = Math.max(chB.max.x, -chB.min.x), czc = (chB.max.z + chB.min.z) / 2, crz = (chB.max.z - chB.min.z) / 2;
+  att('Spine2', g => {
+    for (let r = 0; r < 4; r++) for (let k = -3; k <= 3; k++) { const an = k * .3, pl = new THREE.Mesh(new THREE.BoxGeometry(.06, .07, .015), M.plate); pl.position.set(Math.sin(an) * (cx + .01), chB.min.y + .03 + r * .055, czc + Math.cos(an) * (crz + .012)); pl.rotation.set(-.06, an, 0); g.add(pl); }
+    const furC = new THREE.Mesh(new THREE.TorusGeometry(.115, .05, 8, 18), M.fur); furC.rotation.x = Math.PI / 2; furC.position.copy(P('Neck')); furC.position.y -= .02; g.add(furC);
+  });
+  const capeP = new THREE.Group(); capeP.position.set(0, chB.max.y - .03, chB.min.z - .015);
+  const capeM = std(cf.cape, .9, 0, { side: THREE.DoubleSide }); mats.push(capeM);
+  const cape = new THREE.Mesh(new THREE.PlaneGeometry(.42, .72), capeM); cape.geometry.translate(0, -.36, 0); cape.castShadow = true; capeP.add(cape); B('Spine2').attach(capeP);
+  for (const [sx, S] of [[1, 'Left'], [-1, 'Right']]) {
+    const sp = P(S + 'Arm'), ep = P(S + 'ForeArm'), hp2 = P(S + 'Hand'), kp = P(S + 'Leg'), fp = P(S + 'Foot'), tp = P(S + 'ToeBase');
+    att(S + 'Arm', g => { const pa = ball(.1, M.plate, 1.35, .55, 1.1); pa.position.copy(sp).add(V(sx * .05, .05, 0)); pa.rotation.z = sx * .2; g.add(pa); const pa2 = ball(.09, M.leather, 1.2, .5, 1); pa2.position.copy(sp).add(V(sx * .08, .025, 0)); pa2.rotation.z = sx * .35; g.add(pa2); });
+    att(S + 'ForeArm', g => { g.add(between(ep.clone().lerp(hp2, .3), hp2.clone().lerp(ep, .04), .05, .043, M.leather)); const bp = new THREE.Mesh(new THREE.BoxGeometry(.13, .02, .06), M.plate); bp.position.copy(ep).lerp(hp2, .62); bp.position.y += .045; g.add(bp); });
+    att(S + 'Hand', g => { const gl = ball(.055, M.leather, 1.35, .95, 1.15); gl.position.copy(hp2).add(V(sx * .06, -.012, 0)); g.add(gl); });
+    for (const k of [1, 2, 3]) { const fb = B(S + 'HandIndex' + k); if (fb) fb.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 1.25)); }
+    att(S + 'Leg', g => { g.add(between(kp.clone().lerp(fp, .45), fp.clone().add(V(0, .02, 0)), .055, .06, M.leather)); const kpd = ball(.055, M.plate, 1, 1.1, .7); kpd.position.copy(kp).add(V(0, 0, .055)); g.add(kpd); });
+    att(S + 'Foot', g => { const bt = ball(.06, M.leather, .95, .7, 1.7); bt.position.copy(fp).lerp(tp, .55); bt.position.y = Math.max(.035, bt.position.y - .01); g.add(bt); });
+  }
+  const stars = new THREE.Group(); stars.position.y = .3; stars.visible = false; head.add(stars);
+  for (let k = 0; k < 3; k++) { const st = new THREE.Mesh(new THREE.OctahedronGeometry(.035), new THREE.MeshBasicMaterial({ color: L('#ffd23f') })); st.position.set(Math.cos(k * 2.1) * .2, 0, Math.sin(k * 2.1) * .2); stars.add(st); }
+  const spec = [['Hips', 'rot', 'H'], ['Spine', 'rot', 'S35'], ['Spine1', 'rot', 'S70'], ['Spine2', 'rot', 'S'], ['Neck', 'rot', 'N'], ['Head', 'rot', 'Hd'], ['LeftShoulder', 'rot', 'S'], ['RightShoulder', 'rot', 'S'],
+    ['LeftArm', 'dir', armL.sh, armL.el, 'LeftForeArm'], ['LeftForeArm', 'dir', armL.el, armL.hand, 'LeftHand'], ['RightArm', 'dir', armR.sh, armR.el, 'RightForeArm'], ['RightForeArm', 'dir', armR.el, armR.hand, 'RightHand'],
+    ['LeftUpLeg', 'dir', legL.hp, legL.kn, 'LeftLeg'], ['LeftLeg', 'dir', legL.kn, legL.ft, 'LeftFoot'], ['LeftFoot', 'dir', legL.ft, legL.toe, 'LeftToeBase'],
+    ['RightUpLeg', 'dir', legR.hp, legR.kn, 'RightLeg'], ['RightLeg', 'dir', legR.kn, legR.ft, 'RightFoot'], ['RightFoot', 'dir', legR.ft, legR.toe, 'RightToeBase']];
+  const list = spec.map(([n, kind, a, b, ch]) => { const bone = B(n); return { n, bone, kind, src: a, a, b, childPos: ch ? B(ch).position.clone() : null, restQ: bone.quaternion.clone(), refQ: rootQ(bone, root, new THREE.Quaternion()), parentRef: rootQ(bone.parent, root, new THREE.Quaternion()), parentName: bone.parent.name, tq: new THREE.Quaternion() }; });
+  const legLen = P('LeftUpLeg').distanceTo(P('LeftLeg')) + P('LeftLeg').distanceTo(P('LeftFoot'));
+  const drv = { list, map: {}, hipsBone: B('Hips'), hipsRef: P('Hips'), legK: legLen / .88, qH: new THREE.Quaternion(), qS: new THREE.Quaternion(), qHd: new THREE.Quaternion() };
+  return { root, hips, spine, head, neck, cape, sash, mats, stars, armL, armR, legL, legR, drv };
+}
+const _dA = new THREE.Quaternion(), _dB = new THREE.Quaternion(), _dI = new THREE.Quaternion(), _dv1 = new THREE.Vector3(), _dv2 = new THREE.Vector3(), _dv3 = new THREE.Vector3(), _dMi = new THREE.Matrix4();
+function driveModel(F, y) {
+  const D = F.drv, root = F.root;
+  root.updateMatrixWorld(true); _dMi.copy(root.matrixWorld).invert();
+  rootQ(F.hips, root, D.qH); rootQ(F.spine, root, D.qS); rootQ(F.head, root, D.qHd);
+  for (const d of D.list) {
+    const pq = D.map[d.parentName] || d.parentRef, T = d.tq;
+    if (d.kind === 'rot') {
+      const s2 = d.src;
+      if (s2 === 'H') T.copy(D.qH); else if (s2 === 'S') T.copy(D.qS); else if (s2 === 'S35') T.copy(D.qH).slerp(D.qS, .35); else if (s2 === 'S70') T.copy(D.qH).slerp(D.qS, .7); else if (s2 === 'N') T.copy(D.qS).slerp(D.qHd, .5); else T.copy(D.qHd);
+      T.multiply(d.refQ);
+    } else {
+      _dA.copy(pq).multiply(d.restQ);
+      _dv1.copy(d.childPos).applyQuaternion(_dA).normalize();
+      const pa = d.a.getWorldPosition(_dv2).applyMatrix4(_dMi), pb = d.b.getWorldPosition(_dv3).applyMatrix4(_dMi);
+      pb.sub(pa).normalize();
+      _dB.setFromUnitVectors(_dv1, pb); T.copy(_dB).multiply(_dA);
+    }
+    _dI.copy(pq).invert(); d.bone.quaternion.copy(_dI).multiply(T);
+    D.map[d.n] = T;
+  }
+  _dv1.copy(D.hipsRef); _dv1.y += (F.hips.position.y - y - 1) * D.legK + y;
+  _dv1.applyMatrix4(root.matrixWorld); D.hipsBone.parent.worldToLocal(_dv1); D.hipsBone.position.copy(_dv1);
+}
+
 const CFG = [
-  { id: 'bars', name: 'Галт Барс', sp: 'Галт бөмбөг', fin: 'Галт багана', spd: 1, pow: 1, cloth: '#7a1f1a', cloth2: '#3a1a14', plate: '#a8834a', leather: '#3a2618', mask: '#b8925a', maskMetal: .8, trim: '#d9b25a', trim2: '#c23b22', cape: '#5a1612', fur: '#5a4030', plume: '#c22a1a', eyes: '#ffb347', helm: 'spike', fx: '#ff9a3a' },
-  { id: 'shon', name: 'Хар Шонхор', sp: 'Салхин ир', fin: 'Хар хуй салхи', spd: 1.15, pow: .9, cloth: '#1e3b3f', cloth2: '#151d1f', plate: '#5f6b74', leather: '#2a2420', mask: '#d6cfc0', maskMetal: .05, trim: '#8fa3ad', trim2: '#2fb8a8', cape: '#14292c', fur: '#4a3c30', plume: '#2fb8a8', eyes: '#7ff5e6', helm: 'crest', fx: '#7ff5e6' },
-  { id: 'chon', name: 'Мөсөн Чоно', sp: 'Мөсөн жад', fin: 'Мөнх цас', spd: 1, pow: 1, cloth: '#24467a', cloth2: '#18243a', plate: '#9fb2c4', leather: '#2a2a30', mask: '#e8eef4', maskMetal: .3, trim: '#cfe6ff', trim2: '#7fc4ff', cape: '#1c3456', fur: '#d8dde2', plume: '#7fc4ff', eyes: '#9fe0ff', helm: 'hood', fx: '#a8e4ff' },
-  { id: 'ayan', name: 'Аянгын Хаан', sp: 'Тэнгэрийн аянга', fin: 'Тэнгэрийн шийтгэл', spd: .92, pow: 1.15, cloth: '#5a1630', cloth2: '#2a0e18', plate: '#c9a24a', leather: '#2e1a14', mask: '#d9b25a', maskMetal: .85, trim: '#f3d27a', trim2: '#f7c948', cape: '#3a0e1e', fur: '#3a2418', plume: '#d62b2b', eyes: '#fff2a8', helm: 'crown', fx: '#fff2a8' }
+  { id: 'bars', skin: '#b07a52', name: 'Галт Барс', sp: 'Галт бөмбөг', fin: 'Галт багана', spd: 1, pow: 1, cloth: '#7a1f1a', cloth2: '#3a1a14', plate: '#a8834a', leather: '#3a2618', mask: '#b8925a', maskMetal: .8, trim: '#d9b25a', trim2: '#c23b22', cape: '#5a1612', fur: '#5a4030', plume: '#c22a1a', eyes: '#ffb347', helm: 'spike', fx: '#ff9a3a' },
+  { id: 'shon', skin: '#c49272', name: 'Хар Шонхор', sp: 'Салхин ир', fin: 'Хар хуй салхи', spd: 1.15, pow: .9, cloth: '#1e3b3f', cloth2: '#151d1f', plate: '#5f6b74', leather: '#2a2420', mask: '#d6cfc0', maskMetal: .05, trim: '#8fa3ad', trim2: '#2fb8a8', cape: '#14292c', fur: '#4a3c30', plume: '#2fb8a8', eyes: '#7ff5e6', helm: 'crest', fx: '#7ff5e6' },
+  { id: 'chon', skin: '#d2a586', name: 'Мөсөн Чоно', sp: 'Мөсөн жад', fin: 'Мөнх цас', spd: 1, pow: 1, cloth: '#24467a', cloth2: '#18243a', plate: '#9fb2c4', leather: '#2a2a30', mask: '#e8eef4', maskMetal: .3, trim: '#cfe6ff', trim2: '#7fc4ff', cape: '#1c3456', fur: '#d8dde2', plume: '#7fc4ff', eyes: '#9fe0ff', helm: 'hood', fx: '#a8e4ff' },
+  { id: 'ayan', skin: '#9c6a46', name: 'Аянгын Хаан', sp: 'Тэнгэрийн аянга', fin: 'Тэнгэрийн шийтгэл', spd: .92, pow: 1.15, cloth: '#5a1630', cloth2: '#2a0e18', plate: '#c9a24a', leather: '#2e1a14', mask: '#d9b25a', maskMetal: .85, trim: '#f3d27a', trim2: '#f7c948', cape: '#3a0e1e', fur: '#3a2418', plume: '#d62b2b', eyes: '#fff2a8', helm: 'crown', fx: '#fff2a8' }
 ];
 
 /* ---------- poses ---------- */
@@ -455,6 +606,7 @@ function applyPose(F, p, y) {
   F.legR.hp.rotation.x = p.hipR; F.legR.kn.rotation.x = p.knR; F.legR.ft.rotation.x = -(p.hipR + p.knR) * .8;
   F.cape.rotation.x = .15 + p.cape * .6 + Math.sin(T * 2.2) * .05;
   F.sash.rotation.x = .2 + p.cape * .8 + Math.sin(T * 3 + 1) * .1;
+  if (F.drv) driveModel(F, y);
 }
 
 /* ---------- audio, input ---------- */
@@ -501,7 +653,7 @@ const projs = [], fx = [];
 let fighters = [];
 
 function mkFighter(cf, i) {
-  const F = makeFighter(cf); scene.add(F.root);
+  const F = HUMAN ? makeFighterModel(cf) : makeFighter(cf); scene.add(F.root);
   return { cf, F, i, x: 0, y: 0, vx: 0, vy: 0, face: 1, hp: 100, trail: 100, act: null, queue: null, stun: 0, down: 0, block: false, crouch: false, cd: 0, slow: 0, flash: 0, ko: false, win: false, dizzy: false, lock: false, char: false, combo: 0, comboT: 0, pose: clone(PS.guard), wt: 0, ai: { t: 0, hold: {}, blk: 0 } };
 }
 function buildFighters() {
@@ -729,7 +881,7 @@ function updF(f, o, ip, dt) {
   F.root.position.set(f.x, 0, 0);
   if (!(G.state === 'fatal' && f === G.fin.l && G.fin.w.cf.id === 'shon')) F.root.rotation.y = f.face > 0 ? Math.PI / 2 : -Math.PI / 2;
   applyPose(F, f.pose, f.y);
-  if (f.ko || f.down > .25) F.hips.position.y = Math.max(.25, F.hips.position.y - .5);
+  if (f.ko || f.down > .25) { F.hips.position.y = Math.max(.25, F.hips.position.y - .5); if (F.drv) driveModel(F, f.y); }
   if (!f.char && !f.frost) { const fl = f.flash > 0 ? f.flash / .14 : 0, sl = f.slow > 0 ? .25 : 0; for (const m of F.mats) m.emissive.setRGB(fl * .9, fl * .25 + sl * .3, fl * .1 + sl); }
 }
 
@@ -887,10 +1039,9 @@ document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click
 document.querySelectorAll('.seg[data-o]').forEach(s => s.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { O[s.dataset.o] = +b.dataset.v; saveO(); applyO(); })));
 $('fs').addEventListener('click', () => { try { const p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) {} });
 
-resize(); applyO(); buildPick(); showSelect();
-$('load').remove();
-requestAnimationFrame(loop);
-window.TT = { R, perf, get RS() { return RS; }, scene, step, render, G, get fighters() { return fighters; }, held, edge, startMatch, SEL };
+resize(); applyO(); buildPick();
+loadHuman().then(h => { HUMAN = h; showSelect(); applyO(); $('load').remove(); requestAnimationFrame(loop); });
+window.TT = { get HUMAN() { return HUMAN; }, R, perf, get RS() { return RS; }, scene, step, render, G, get fighters() { return fighters; }, held, edge, startMatch, SEL };
 }
 }
 </script>
