@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Тэнгэрийн тулаан 3D</title>
-<meta name="claude:search" content="An original 3D fighting game for phones: pick one of four armored, masked steppe warriors and fight the computer over three rounds in a misty night forest clearing lit by braziers. Punch combos, kicks, sweeps, flying kicks, blocks, elemental special moves and a finishing move; the screen shows only a four-way pad and A B C D buttons, with instructions and settings in a menu. Similar in mood to atmospheric 3D melee fighting games.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07090a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Тулаан 3D">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="claude:search" content="An original 3D fighting game for phones: pick one of eight steppe heroes and fight the computer over three rounds in a misty night forest clearing lit by braziers. Punch combos, kicks, sweeps, flying kicks, blocks, elemental special moves and a finishing move; the screen shows only a four-way pad and A B C D buttons, with instructions and settings in a menu. Similar in mood to atmospheric 3D melee fighting games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600&family=Russo+One&display=swap" rel="stylesheet">
@@ -40,14 +48,14 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .combo{position:absolute;top:calc(env(safe-area-inset-top) + 84px);font:400 26px 'Russo One',sans-serif;text-shadow:0 2px 0 #000,0 0 14px rgba(0,0,0,.6);opacity:0;transition:opacity .2s;pointer-events:none}
 #c1{left:calc(env(safe-area-inset-left) + 16px)}#c2{right:calc(env(safe-area-inset-right) + 16px)}
 .combo.show{opacity:1}
-.pad{--b:min(var(--bs),13vw);position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);display:grid;gap:6px;grid-template-columns:repeat(3,var(--b));grid-template-rows:repeat(3,var(--b))}
+.pad{--b:min(calc(var(--bs) * 1.35),25vh,11vw);--b:min(calc(var(--bs) * 1.35),25dvh,11vw);touch-action:none;position:absolute;bottom:calc(env(safe-area-inset-bottom) + 12px);display:grid;gap:4px;grid-template-columns:repeat(3,var(--b));grid-template-rows:repeat(3,var(--b))}
 #dpad{left:calc(env(safe-area-inset-left) + 12px)}
 #abcd{right:calc(env(safe-area-inset-right) + 12px)}
 #app.lefty #dpad{left:auto;right:calc(env(safe-area-inset-right) + 12px)}
 #app.lefty #abcd{right:auto;left:calc(env(safe-area-inset-left) + 12px)}
-.pad button{border-radius:50%;border:2px solid rgba(255,255,255,.22);background:rgba(10,12,14,.5);display:grid;place-items:center;font:400 calc(var(--b) * .36) 'Russo One',sans-serif;touch-action:none;position:relative}
-#dpad button{border-radius:12px}
-#dpad svg{width:45%;height:45%;fill:currentColor;opacity:.85}
+.pad button{border-radius:50%;border:2px solid rgba(255,255,255,.22);background:rgba(10,12,14,.5);display:grid;place-items:center;font:400 calc(var(--b) * .42) 'Russo One',sans-serif;touch-action:none;position:relative}
+#dpad button{border-radius:14px;pointer-events:none}
+#dpad svg{width:50%;height:50%;fill:currentColor;opacity:.85}
 .pad button.on{background:rgba(232,180,74,.85);color:#1a1206;border-color:#f3d27a}
 .sp.full i{box-shadow:0 0 10px 2px var(--c);filter:brightness(1.35)}
 #bC::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(0,0,0,.6) calc(var(--cd,0)*360deg),transparent 0)}
@@ -61,6 +69,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .pad button small{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font:500 12px 'Exo 2',sans-serif;color:var(--mute);white-space:nowrap;display:none}
 #app.labels .pad button small{display:block}
 #bA{grid-area:3/2;color:#9fe08a}#bB{grid-area:2/3;color:#ff8a6a}#bC{grid-area:2/1;color:#7fc4ff}#bD{grid-area:1/2;color:#f3d27a}
+@media(orientation:portrait){.pad{--b:min(calc(var(--bs) * .95),14.8vw);bottom:calc(env(safe-area-inset-bottom) + 22px)}#abcd{--b:min(calc(var(--bs) * 1.32),19.5vw);grid-template-columns:repeat(2,var(--b));grid-template-rows:repeat(2,var(--b));gap:8px}#bC{grid-area:1/1}#bD{grid-area:1/2}#bA{grid-area:2/1}#bB{grid-area:2/2}#app.labels .pad button small{bottom:4px}}
 #banner{position:absolute;left:0;right:0;top:30%;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}
 #banner b{display:block;font:400 clamp(40px,9vw,84px)/1 'Russo One',sans-serif;color:var(--gold);text-shadow:0 0 24px rgba(255,150,60,.6),0 3px 0 #000}
 #banner span{display:block;margin-top:8px;font:600 clamp(15px,2.4vw,20px) 'Exo 2',sans-serif;text-shadow:0 2px 4px #000}
@@ -95,6 +104,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .pick button.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
 .pick button.rnd::before{background:linear-gradient(160deg,#555 0%,transparent 70%)}
 .score{font:400 clamp(28px,6vw,44px) 'Russo One',sans-serif;margin:6px 0}
+[hidden]{display:none!important}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);background:#07090a;text-align:center;padding:20px}
 #select{justify-content:flex-end;background:linear-gradient(90deg,transparent 28%,rgba(5,7,8,.72) 62%)}
 #select .card{width:min(560px,56%);background:rgba(18,23,26,.84)}
@@ -109,6 +119,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(orientation:portrait){#select{align-items:flex-end;justify-content:center;background:linear-gradient(transparent 30%,rgba(5,7,8,.7) 60%)}#select .card{width:100%;max-height:62%}#select .acts button{flex-basis:120px}#select .pick button{min-height:58px}#select .card>p{display:none}}
 @media(max-width:560px){.pick{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-height:520px){#select .card{padding:10px 14px 12px}#select .card{width:min(600px,60%)}#select .card>p,#select .stats,#select .skl{display:none}#select h1{font-size:20px}#select .modes{margin-top:6px}#select .modes button{min-height:40px}#select .pick b{font-size:13px}#pk2 b{font-size:12px!important}#select h2{margin:8px 0 6px;font-size:15px}.pick{grid-template-columns:repeat(5,minmax(0,1fr))}#pk1{grid-template-columns:repeat(4,minmax(0,1fr))}.pick button{min-height:52px;padding:6px}.pick small{display:none}#select .acts{margin-top:10px}#select .acts button{min-height:44px}}
+#pk1{grid-template-columns:repeat(4,minmax(0,1fr))!important}#pk1 small{display:none}#pk1 .pf{background:linear-gradient(transparent 58%,rgba(8,11,13,.85) 86%),var(--p,none) center 62%/cover,#182024;min-height:92px;padding:4px 6px}#pk1 b{font-size:14px}
+#pk2{grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:6px}#pk2 button{min-height:48px;padding:2px}#pk2 .pf{background:var(--p,none) center/cover,#182024}#pk2 .pf b,#pk2 small{display:none}#pk2 .rnd{place-content:center}#pk2 .rnd b{font-size:22px!important}
+@media(orientation:portrait){#select .card{max-height:66%}#select .stats{display:none}#pk1 .pf{min-height:74px}#pk1 b{font-size:12px}}@media(orientation:portrait) and (max-width:560px){#pk2{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-height:520px){#select .card{padding:8px 14px 0}#select h1{display:none}#select .modes{margin-top:0}#select .acts{margin:8px -14px 0;padding:8px 14px 10px}#pk1 .pf{min-height:min(64px,17vh)}#pk1 b{font-size:12px!important}#pk2 button{min-height:44px}}
 @media(prefers-reduced-motion:reduce){#banner,.combo,.hud{transition:none}}
 </style>
 </head>
@@ -147,7 +161,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
       <h2 id="h2o">Өрсөлдөгч</h2>
       <div class="pick" id="pk2"></div>
       <div id="twInfo" hidden style="color:var(--mute)">Гурван өрсөлдөгчийг дараалан ял. Дараагийнх нь өмнөхөөсөө хүчтэй.</div>
-      <div class="acts"><button id="go" type="button">Тулах</button><button id="help2" class="alt" type="button">Заавар, тохиргоо</button></div>
+      <div class="acts"><button id="go" type="button">Тулах</button><button id="help2" class="alt" type="button">Заавар, тохиргоо</button><button id="inst" class="alt" type="button" hidden>Утсанд суулгах</button></div>
     </div>
   </div>
 
@@ -262,7 +276,7 @@ const fill = new THREE.DirectionalLight(L('#ffe6cc'), 1.25); fill.position.set(1
 const POOL = [0, 1].map(() => { const l = new THREE.PointLight(0xffffff, 0, 5, 2); l.position.set(0, -20, 0); scene.add(l); return l; });
 let poolI = 0;
 function grab(follow, col, inten, dist) { const l = POOL[poolI++ % POOL.length]; if (l.userData.follow && l.userData.follow.userData) l.userData.follow.userData.pl = null; l.color.copy(col && col.isColor ? col : L(col)); l.intensity = inten; l.distance = dist; l.userData.follow = follow; return l; }
-function drop(obj) { scene.remove(obj); const l = obj.userData.pl; if (l && l.userData.follow) { l.intensity = 0; l.userData.follow = null; l.position.y = -20; } obj.userData.pl = null; }
+function drop(obj) { scene.remove(obj); obj.traverse(m => { if (m.isMesh && m.geometry && m.geometry !== cresG) m.geometry.dispose(); }); const l = obj.userData.pl; if (l && l.userData.follow) { l.intensity = 0; l.userData.follow = null; l.position.y = -20; } obj.userData.pl = null; }
 const _wp = new THREE.Vector3();
 function poolTick() { for (const l of POOL) { const f = l.userData.follow; if (f) { f.getWorldPosition(_wp); l.position.copy(_wp); } } }
 const cvsTex = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t; };
@@ -527,16 +541,16 @@ function makeFighter(cf) {
 }
 
 /* ---------- нүүр царай ---------- */
-const HR = [.1, .142, .12];
+const HR = [.099, .138, .118]; let HJ = .15, HN = 1;   // HJ: эрүүний өргөн, HN: хамрын хэмжээ
 function headPt(a, e, out) {   // a: эргэх өнцөг (0 = урагш), e: -1 эрүү … 1 зулай
   const th = Math.acos(Math.max(-1, Math.min(1, e))), r = Math.sin(th), fx = Math.sin(a) * r, fy = e, fr = Math.cos(a) > 0, G2 = (x, s) => Math.exp(-(x * x) / (s * s));
   let x = fx * HR[0], y = fy * HR[1], z = Math.cos(a) * r * HR[2]; const ax = Math.abs(fx);
-  if (fy < 0) { const k = Math.pow(-fy, 1.4); x *= 1 + .22 * Math.sqrt(-fy) - .3 * k; z = fr ? z * (1 + .2 * Math.sqrt(-fy)) : z * (1 - .25 * k); }
+  if (fy < 0) { const k = Math.pow(-fy, 1.6); x *= 1 + HJ * Math.sqrt(-fy) - .3 * k; z = fr ? z * (1 + .17 * Math.sqrt(-fy)) : z * (1 - .25 * k); }
   if (fr) {
-    const ns = fy > .3 ? 0 : fy > -.12 ? .25 + .75 * (.3 - fy) / .42 : Math.max(0, 1 - (-.12 - fy) / .1);
-    z += .036 * G2(fx, .13) * ns + .008 * G2(fx, .24) * G2(fy + .12, .07);
-    z += -.013 * G2(ax - .4, .2) * G2(fy - .13, .12) + .01 * G2(ax - .36, .3) * G2(fy - .31, .08);
-    z += .009 * G2(ax - .58, .2) * G2(fy + .1, .14) + .009 * G2(fx, .26) * G2(fy + .43, .08) + .016 * G2(fx, .34) * G2(fy + .8, .17); x += Math.sign(fx) * .006 * G2(ax - .75, .25) * G2(fy + .08, .16);
+    const ns = fy > .12 ? 0 : fy > -.22 ? .15 + .85 * (.12 - fy) / .34 : Math.max(0, 1 - (-.22 - fy) / .09);
+    z += .024 * HN * G2(fx, .11) * ns + .004 * HN * G2(fx, .2) * G2(fy + .22, .06);
+    z += -.006 * G2(ax - .38, .2) * G2(fy - .02, .13) + .003 * G2(ax - .36, .3) * G2(fy - .24, .1);
+    z += .004 * G2(ax - .55, .25) * G2(fy + .2, .16) + .006 * G2(fx, .2) * G2(fy + .5, .07) + .011 * G2(fx, .28) * G2(fy + .84, .16);
   }
   return out.set(x, y, z);
 }
@@ -547,73 +561,113 @@ function headShell(cond, off, NU = 40, NV = 32) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
 const FACE = {
-  bars: { iris: '#6b3a14', brow: '#1a0f0a', bw: 15, age: .6, hair: '#1a100c', lip: '#8d4a38' },
-  shon: { iris: '#17474a', brow: '#14100e', bw: 9, age: 0, hair: '#120f10', lip: '#a85a50' },
-  chon: { iris: '#3f9fe0', brow: '#8b8f96', bw: 13, age: .8, hair: '#a9b0b8', lip: '#94604f' },
-  ayan: { iris: '#8a5a12', brow: '#241812', bw: 12, age: 1, hair: '#1d1512', lip: '#84452f' }
+  bars: { iris: '#a8571a', brow: '#1d100a', bw: 13, hair: '#21140e', lip: '#a35f4c', jw: .17 },
+  shon: { iris: '#1f7f82', brow: '#14100e', bw: 9, hair: '#15121a', lip: '#ad675b', jw: .12 },
+  chon: { iris: '#3f9fe0', brow: '#59636f', bw: 10, hair: '#c9d4e0', lip: '#b0705f', jw: .12 },
+  ayan: { iris: '#b57a14', brow: '#1f140e', bw: 11, hair: '#1b1310', lip: '#94543f', jw: .16 },
+  temr: { iris: '#7a5226', brow: '#17100b', bw: 16, hair: '#17110d', lip: '#96543f', jw: .23, nose: 1.15 },
+  sar: { iris: '#8a63d8', brow: '#2b2036', bw: 6, hair: '#2a2140', lip: '#cf5a68', jw: .06, nose: .75, fem: 1 },
+  mogo: { iris: '#7fd01f', brow: '#10180e', bw: 9, hair: '#16241a', lip: '#8f6a55', jw: .1, slit: 1 },
+  suud: { iris: '#c23bff', brow: '#120d1a', bw: 9, hair: '#1a1326', lip: '#a3665f', jw: .11 }
 };
 function faceTex(cf, ex) {
-  const f = FACE[cf.id], S = 384, sk = cf.skin, X = x => (.5 + x * .47) * S, Y = y => (.5 - y * .47) * S;
+  const f = FACE[cf.id], S = 512, u = S * .47, X = x => S / 2 + x * u, Y = y => S / 2 - y * u;
   const t = cvsTex(S, S, c => {
-    c.fillStyle = sk; c.fillRect(0, 0, S, S); c.lineCap = c.lineJoin = 'round';
-    const soft = (x, y, r, col, sx = 1) => { c.save(); c.translate(X(x), Y(y)); c.scale(sx, 1); const g = c.createRadialGradient(0, 0, 0, 0, 0, r * S); g.addColorStop(0, col); g.addColorStop(1, col.replace(/[\d.]+\)$/, '0)')); c.fillStyle = g; c.fillRect(-r * S, -r * S, 2 * r * S, 2 * r * S); c.restore(); };
-    for (const s of [-1, 1]) { soft(s * .4, .14, .12, 'rgba(70,28,16,.5)', 1.4); soft(s * .56, -.12, .12, 'rgba(205,80,56,.3)', 1.2); soft(s * .85, -.25, .2, 'rgba(60,24,14,.35)', .7); soft(s * .14, -.18, .035, 'rgba(60,20,12,.7)', 1.4); }
-    soft(0, -.62, .07, 'rgba(60,24,14,.4)', 2); soft(0, .1, .12, 'rgba(255,225,190,.35)', .4); soft(0, .55, .2, 'rgba(255,225,190,.2)', 1.6);
-    if (f.age) { c.strokeStyle = 'rgba(60,24,14,' + .4 * f.age + ')'; c.lineWidth = 4; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(X(s * .24), Y(-.16)); c.quadraticCurveTo(X(s * .42), Y(-.3), X(s * .4), Y(-.5)); c.stroke(); c.beginPath(); c.moveTo(X(s * .68), Y(.16)); c.lineTo(X(s * .8), Y(.2)); c.moveTo(X(s * .68), Y(.1)); c.lineTo(X(s * .8), Y(.07)); c.stroke(); } c.beginPath(); c.moveTo(X(-.3), Y(.56)); c.quadraticCurveTo(X(0), Y(.6), X(.3), Y(.56)); c.stroke(); }
-    /* будаг */
-    if (cf.id === 'bars') { c.strokeStyle = 'rgba(222,96,20,.92)'; c.lineWidth = 11; for (const s of [-1, 1]) for (const k of [0, 1, 2]) { c.beginPath(); c.moveTo(X(s * .92), Y(.02 - k * .15)); c.quadraticCurveTo(X(s * .72), Y(-.02 - k * .15), X(s * .56), Y(-.08 - k * .12)); c.stroke(); } }
-    if (cf.id === 'shon') { c.fillStyle = 'rgba(28,168,152,.95)'; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(X(s * .2), Y(-.02)); c.lineTo(X(s * .95), Y(.06)); c.lineTo(X(s * .95), Y(-.06)); c.lineTo(X(s * .5), Y(-.12)); c.closePath(); c.fill(); } c.fillRect(X(-.03), Y(-.56), .06 * .47 * S, .3 * .47 * S); }
-    if (cf.id === 'chon') { c.strokeStyle = 'rgba(120,40,34,.85)'; c.lineWidth = 6; c.beginPath(); c.moveTo(X(.3), Y(.46)); c.lineTo(X(.44), Y(-.2)); c.stroke(); c.strokeStyle = 'rgba(160,215,255,.95)'; c.lineWidth = 10; for (const k of [0, 1]) { c.beginPath(); c.moveTo(X(-.9), Y(-.04 - k * .13)); c.lineTo(X(-.5), Y(-.1 - k * .11)); c.stroke(); } }
-    if (cf.id === 'ayan') { c.strokeStyle = 'rgba(255,212,90,.95)'; c.lineWidth = 9; c.beginPath(); c.moveTo(X(.05), Y(.66)); c.lineTo(X(-.05), Y(.52)); c.lineTo(X(.05), Y(.5)); c.lineTo(X(-.04), Y(.34)); c.stroke(); }
-    /* нүд */
+    c.fillStyle = cf.skin; c.fillRect(0, 0, S, S); c.lineCap = c.lineJoin = 'round';
+    const soft = (x, y, r, col, sx = 1) => { c.save(); c.translate(X(x), Y(y)); c.scale(sx, 1); const g = c.createRadialGradient(0, 0, 0, 0, 0, r * u); g.addColorStop(0, col); g.addColorStop(1, col.replace(/[\d.]+\)$/, '0)')); c.fillStyle = g; c.fillRect(-r * u, -r * u, 2 * r * u, 2 * r * u); c.restore(); };
+    const path = (col, w, pts) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(X(pts[0][0]), Y(pts[0][1])); for (const p of pts.slice(1)) p.length > 2 ? c.quadraticCurveTo(X(p[0]), Y(p[1]), X(p[2]), Y(p[3])) : c.lineTo(X(p[0]), Y(p[1])); c.stroke(); };
+    /* зөөлөн сүүдэр, гялбаа */
+    for (const s of [-1, 1]) { soft(s * .38, .1, .22, 'rgba(110,48,30,.2)', 1.2); soft(s * .56, -.24, .24, f.fem ? 'rgba(235,96,96,.34)' : 'rgba(214,92,66,.2)', 1.2); soft(s * .92, -.4, .4, 'rgba(90,40,24,.28)', .55); soft(s * .075, -.29, .05, 'rgba(80,28,18,.6)', 1.2); }
+    soft(0, -.66, .13, 'rgba(90,40,24,.22)', 2); soft(0, -.05, .2, 'rgba(255,232,205,.3)', .3); soft(0, .5, .4, 'rgba(255,232,205,.16)', 1.5); soft(0, -.86, .14, 'rgba(255,232,205,.16)', 1.4);
+    /* дайны будаг */
+    if (cf.id === 'bars') for (const s of [-1, 1]) for (const k of [0, 1, 2]) path('rgba(228,92,18,.92)', 13 - k * 2, [[s * .93, -.12 - k * .13], [s * .74, -.14 - k * .13, s * .56, -.22 - k * .1]]);
+    if (cf.id === 'shon') { c.fillStyle = 'rgba(28,178,162,.92)'; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(X(s * .3), Y(-.2)); c.lineTo(X(s * .95), Y(-.06)); c.lineTo(X(s * .95), Y(-.17)); c.lineTo(X(s * .55), Y(-.27)); c.closePath(); c.fill(); } }
+    if (cf.id === 'chon') { path('rgba(150,70,60,.75)', 6, [[.5, .3], [.56, -.3]]); for (const k of [0, 1]) path('rgba(120,195,255,.95)', 11, [[-.93, -.16 - k * .13], [-.56, -.24 - k * .1]]); }
+    if (cf.id === 'ayan') path('rgba(255,206,74,.95)', 10, [[.05, .62], [-.05, .48], [.05, .46], [-.04, .3]]);
+    if (cf.id === 'temr') { for (const s of [-1, 1]) path('rgba(92,58,30,.85)', 15, [[s * .5, -.2], [s * .8, -.34]]); path('rgba(150,80,62,.8)', 5, [[-.14, .3], [-.3, .14]]); }
+    if (cf.id === 'sar') { c.strokeStyle = 'rgba(214,196,255,.98)'; c.lineWidth = 7; c.beginPath(); c.arc(X(0), Y(.42), 13, .5, Math.PI - .5); c.stroke(); for (const s of [-1, 1]) { c.fillStyle = 'rgba(196,170,255,.9)'; c.beginPath(); c.arc(X(s * .62), Y(-.16), 5, 0, 7); c.arc(X(s * .7), Y(-.1), 3.5, 0, 7); c.fill(); } }
+    if (cf.id === 'mogo') for (const s of [-1, 1]) { path('rgba(70,150,40,.9)', 9, [[s * .4, -.16], [s * .52, -.36, s * .4, -.56]]); path('rgba(70,150,40,.9)', 7, [[s * .6, -.14], [s * .7, -.3, s * .62, -.46]]); }
+    if (cf.id === 'suud') { path('rgba(150,60,220,.9)', 9, [[-.38, -.1], [-.38, -.52]]); path('rgba(150,60,220,.9)', 6, [[-.5, -.1], [-.5, -.34]]); }
+    /* хамар */
+    path('rgba(96,40,26,.32)', 5, [[-.07, .02], [-.1, -.12, -.08, -.22]]); path('rgba(80,30,20,.5)', 4, [[-.09, -.29], [0, -.34, .09, -.29]]);
+    /* нүд, хөмсөг */
     for (const s of [-1, 1]) {
-      c.save(); c.translate(X(s * .4), Y(.13)); c.scale(s, 1); c.rotate(-.13);
-      if (ex === 'h') { c.strokeStyle = '#1a0c08'; c.lineWidth = 9; c.beginPath(); c.moveTo(-26, 9); c.lineTo(22, -1); c.lineTo(-24, -11); c.stroke(); }
-      else { const h = ex === 'a' ? 15 : 13; const eye = () => { c.beginPath(); c.moveTo(-32, 6); c.quadraticCurveTo(-6, -h * 1.5, 34, -5); c.quadraticCurveTo(6, h * 1.25, -32, 6); }; eye(); c.fillStyle = '#f7f1e6'; c.fill(); c.save(); eye(); c.clip(); c.fillStyle = f.iris; c.beginPath(); c.arc(1, -1, 13.5, 0, 7); c.fill(); c.fillStyle = '#0c0706'; c.beginPath(); c.arc(1, -1, 7, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(5, -6, 3.6, 0, 7); c.fill(); c.restore(); c.strokeStyle = '#140a07'; c.lineWidth = 6.5; c.beginPath(); c.moveTo(-33, 7); c.quadraticCurveTo(-6, -h * 1.6, 38, -8); c.stroke(); c.lineWidth = 2.5; c.beginPath(); c.moveTo(-28, 8); c.quadraticCurveTo(6, h * 1.35, 33, -4); c.stroke(); }
-      c.strokeStyle = f.brow; c.lineWidth = f.bw; const d = ex === 'n' ? 0 : 10; c.beginPath(); c.moveTo(-34, -20 + d); c.quadraticCurveTo(0, -38 + d * .4, 42, -30 - d * .4); c.stroke(); c.restore();
+      c.save(); c.translate(X(s * .38), Y(.03)); c.scale(s, 1); c.rotate(f.fem ? -.1 : -.07); const lid = '#170c0a';
+      if (ex === 'h') { c.strokeStyle = lid; c.lineWidth = 9; c.beginPath(); c.moveTo(-36, 12); c.quadraticCurveTo(0, 4, 32, 0); c.moveTo(-34, -14); c.quadraticCurveTo(-4, -6, 32, 0); c.stroke(); }
+      else {
+        const h = f.fem ? 36 : ex === 'a' ? 29 : 27, eye = () => { c.beginPath(); c.moveTo(-42, 9); c.quadraticCurveTo(-16, -h, 14, -h * .72); c.quadraticCurveTo(34, -h * .5, 47, -6); c.quadraticCurveTo(24, h * .72, -8, h * .62); c.quadraticCurveTo(-30, h * .5, -42, 9); };
+        eye(); c.fillStyle = '#fbf7f0'; c.fill(); c.save(); eye(); c.clip();
+        const r = f.fem ? 23 : 20, ig = c.createRadialGradient(1, 4, 3, 1, -1, r); ig.addColorStop(0, '#ffffff'); ig.addColorStop(.28, f.iris); ig.addColorStop(.8, f.iris); ig.addColorStop(1, '#1a0f0c'); c.fillStyle = ig; c.beginPath(); c.arc(1, -1, r, 0, 7); c.fill();
+        c.fillStyle = '#0a0606'; c.beginPath(); c.ellipse(1, -1, f.slit ? 4 : 9, f.slit ? 16 : 9, 0, 0, 7); c.fill(); c.fillStyle = 'rgba(30,14,10,.3)'; c.fillRect(-50, -h, 100, h * .5); c.fillStyle = '#fff'; c.beginPath(); c.arc(8, -8, 5.5, 0, 7); c.arc(-6, 7, 2.5, 0, 7); c.fill(); c.restore();
+        c.strokeStyle = lid; c.lineWidth = f.fem ? 9 : 7; c.beginPath(); c.moveTo(-43, 9); c.quadraticCurveTo(-16, -h - 1, 14, -h * .74); c.quadraticCurveTo(36, -h * .52, f.fem ? 60 : 51, f.fem ? -17 : -9); c.stroke();
+        c.strokeStyle = 'rgba(50,20,14,.55)'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-22, h * .58); c.quadraticCurveTo(18, h * .78, 44, -3); c.stroke(); c.strokeStyle = 'rgba(80,34,22,.45)'; c.lineWidth = 3; c.beginPath(); c.moveTo(-26, -h * .9 - 3); c.quadraticCurveTo(6, -h * 1.3, 40, -h * .72); c.stroke();
+        if (f.fem) { c.strokeStyle = lid; c.lineWidth = 4; for (const [x, y] of [[36, -17], [46, -12]]) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + 13, y - 13); c.stroke(); } }
+      }
+      const d = ex === 'n' ? 0 : 13, bw = f.bw; c.fillStyle = f.brow; c.beginPath(); c.moveTo(-42, -44 + d); c.quadraticCurveTo(2, -62 + d * .4, 58, -50 - d * .3); c.quadraticCurveTo(6, -60 + d * .4 + bw * 1.1, -40, -44 + d + bw); c.closePath(); c.fill(); c.restore();
     }
     /* ам */
-    c.save(); c.translate(X(0), Y(-.44));
-    if (ex === 'n') { c.fillStyle = f.lip; c.beginPath(); c.moveTo(-34, 1); c.quadraticCurveTo(-12, -11, 0, -6); c.quadraticCurveTo(12, -11, 34, 1); c.quadraticCurveTo(0, 17, -34, 1); c.fill(); c.strokeStyle = '#3a1410'; c.lineWidth = 4; c.beginPath(); c.moveTo(-36, 3); c.quadraticCurveTo(0, 0, 36, 3); c.stroke(); }
-    else { const h = ex === 'a' ? 26 : 19, w = ex === 'a' ? 34 : 40; c.fillStyle = f.lip; c.beginPath(); c.ellipse(0, 3, w + 6, h + 5, 0, 0, 7); c.fill(); c.fillStyle = '#2a0a0a'; c.beginPath(); c.ellipse(0, 3, w, h, 0, 0, 7); c.fill(); c.save(); c.clip(); c.fillStyle = '#f3ead8'; c.fillRect(-w, -h, 2 * w, h * .62); if (ex === 'h') c.fillRect(-w, h * .5, 2 * w, h); c.restore(); }
+    c.save(); c.translate(X(0), Y(-.5)); const mw = f.fem ? 34 : 40;
+    if (ex === 'n') { c.fillStyle = f.lip; c.beginPath(); c.moveTo(-mw, 0); c.quadraticCurveTo(-14, -12, 0, -7); c.quadraticCurveTo(14, -12, mw, 0); c.quadraticCurveTo(0, f.fem ? 24 : 18, -mw, 0); c.fill(); c.strokeStyle = 'rgba(66,22,18,.9)'; c.lineWidth = 4; c.beginPath(); c.moveTo(-mw - 3, -1); c.quadraticCurveTo(0, 5, mw + 5, -4); c.stroke(); soft(0, -.545, .05, 'rgba(255,220,205,.0)'); }
+    else { const h = ex === 'a' ? 25 : 18, w = ex === 'a' ? 36 : 40; c.fillStyle = f.lip; c.beginPath(); c.ellipse(0, 3, w + 6, h + 5, 0, 0, 7); c.fill(); c.fillStyle = '#3a0f10'; c.beginPath(); c.ellipse(0, 3, w, h, 0, 0, 7); c.fill(); c.save(); c.clip(); c.fillStyle = '#fbf6ec'; c.fillRect(-w, -h, 2 * w, h * .72); if (ex === 'h') c.fillRect(-w, h * .5, 2 * w, h); else { c.fillStyle = '#b5484a'; c.beginPath(); c.ellipse(0, h + 2, w * .6, h * .6, 0, 0, 7); c.fill(); } c.restore(); }
     c.restore();
   });
   t.anisotropy = 4; return t;
 }
 function buildHead(cf, M, mats) {
-  const g = new THREE.Group(), f = FACE[cf.id], tex = { n: faceTex(cf, 'n'), h: faceTex(cf, 'h'), a: faceTex(cf, 'a') };
-  const fm = new THREE.MeshStandardMaterial({ map: tex.n, roughness: .62 }); mats.push(fm); const face = new THREE.Mesh(headShell(null, 0), fm); face.userData.keep = true; g.add(face);
-  const sk = std(cf.skin, .65), hair = std(f.hair, .8, .05, { side: THREE.DoubleSide }), hs2 = std(f.hair, .8), put = (geo, m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sc) => { const e = new THREE.Mesh(geo, m); e.position.set(x, y, z); e.rotation.set(rx, ry, rz); if (sc) e.scale.set(...sc); g.add(e); return e; };
+  const g = new THREE.Group(), f = FACE[cf.id], tex = { n: faceTex(cf, 'n'), h: faceTex(cf, 'h'), a: faceTex(cf, 'a') }; HJ = f.jw; HN = f.nose || 1;
+  const fm = new THREE.MeshStandardMaterial({ map: tex.n, roughness: .6 }); mats.push(fm); const face = new THREE.Mesh(headShell(null, 0), fm); face.userData.keep = true; g.add(face);
+  const sk = std(cf.skin, .65), hair = std(f.hair, .7, .05, { side: THREE.DoubleSide }), hs2 = std(f.hair, .7), put = (geo, m, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sc) => { const e = new THREE.Mesh(geo, m); e.position.set(x, y, z); e.rotation.set(rx, ry, rz); if (sc) e.scale.set(...sc); g.add(e); return e; };
   mats.push(sk, hair, hs2);
-  for (const s of [-1, 1]) put(new THREE.SphereGeometry(.026, 8, 8), sk, s * .101, .0, -.008, 0, s * .3, 0, [.5, 1.15, .8]);
-  put(new THREE.CylinderGeometry(.058, .068, .12, 12), sk, 0, -.15, -.02);
+  for (const s of [-1, 1]) put(new THREE.SphereGeometry(.024, 8, 8), sk, s * .1, -.012, -.01, 0, s * .3, 0, [.5, 1.15, .8]);
+  put(new THREE.CylinderGeometry(f.fem ? .046 : .056, f.fem ? .056 : .068, .12, 12), sk, 0, -.15, -.02);
   const tor = (R0, r, m, y, z = 0, sx = 1, sz = 1, rx = 0) => put(new THREE.TorusGeometry(R0, r, 8, 28), m, 0, y, z, Math.PI / 2 + rx, 0, 0, [sx, sz, 1]);
-  if (cf.id === 'bars') {   // шовх дуулга, өтгөн сахал
-    put(headShell((a, e) => e > .38 || (a > 1.75 && e > -.6), .1), M.plate); tor(.112, .014, M.trim, .056, 0, 1, 1.18, .02);
-    put(new THREE.ConeGeometry(.05, .13, 12), M.trim, 0, .2, -.004); put(new THREE.ConeGeometry(.024, .14, 7), std(cf.plume, .9), 0, .305, -.02, -.3);
-    for (const s of [-1, 1]) { const w = put(new THREE.SphereGeometry(.05, 10, 8), M.plate, s * .108, -.045, -.018, 0, 0, s * .06, [.28, 1.35, .8]); w.userData.a = 1; }
-    put(headShell((a, e) => e < -.56 && a < 1.7 || (a > .95 && a < 1.65 && e < -.16), .06), hair);
-    for (const s of [-1, 1]) put(new THREE.ConeGeometry(.016, .085, 8), hs2, s * .042, -.052, .133, .15, s * .35, s * -1.95, [1, 1, .8]);
-    put(new THREE.ConeGeometry(.045, .09, 9), hs2, 0, -.17, .07, Math.PI - .2, 0, 0, [1, 1, .7]);
+  const cap = (cond, off, m = hair) => put(headShell(cond, off), m), HV = new THREE.Vector3();
+  /* үсний сэвлэг: толгойн гадаргуугаас унжина */
+  const lock = (a, e, len, w, tilt = 0, m = hs2, out = .05) => { headPt(a, e, HV); HV.multiplyScalar(1 + out); const q = new THREE.ConeGeometry(w, len, 6); q.rotateX(Math.PI); q.translate(0, -len * .42, 0); q.scale(1, 1, .5); const o = put(q, m, HV.x, HV.y, HV.z); o.rotation.order = 'YXZ'; o.rotation.set(Math.abs(a) > 1 ? -.13 : -.36, a, tilt); return o; };
+  const fringe = (e, L_, m) => L_.forEach(([a, l, t, w]) => lock(a, e, l * (Math.abs(a) > .7 ? .9 : .66), w || .026, t, m));
+  const cone = (r, h, n = 7) => new THREE.ConeGeometry(r, h, n), ball_ = r => new THREE.SphereGeometry(r, 10, 8), acc = std(cf.trim2, .7), plu = std(cf.plume, .8);
+  if (cf.id === 'bars') {   // шовх дуулга, богино үс
+    cap((a, e) => e > .5 || (a > 1.35 && e > -.62), .05); cap((a, e) => e > .52 || (a > 1.8 && e > -.45), .11, M.plate); tor(.107, .013, M.trim, .078, 0, 1, 1.17, .03);
+    fringe(.5, [[-.75, .07, .2], [-.45, .06, .3], [-.12, .055, .35], [.75, .07, -.2]]); for (const s of [-1, 1]) lock(s * 1.25, .2, .11, .022, 0);
+    put(cone(.05, .13, 12), M.trim, 0, .2, -.004); put(cone(.024, .14), plu, 0, .305, -.02, -.3); put(new THREE.OctahedronGeometry(.02), acc, 0, .085, .136, 0, 0, 0, [1, 1.3, .6]);
+    for (const s of [-1, 1]) put(ball_(.045), M.plate, s * .112, -.02, -.035, 0, 0, s * .06, [.25, 1.3, .8]);
   } else if (cf.id === 'shon') {   // толгойн боолт, өд, урт гэзэг
-    put(headShell((a, e) => e > .6 || (a > .95 && e > .1) || (a > 1.75 && e > -.65), .06), hair); tor(.099, .011, std(cf.trim2, .7), .06, 0, 1, 1.17, .05);
-    put(new THREE.SphereGeometry(.038, 10, 8), hs2, 0, .165, -.05); put(new THREE.TorusGeometry(.026, .009, 6, 14), M.trim, 0, .14, -.04, Math.PI / 2 - .4);
-    for (let k = 0; k < 6; k++) put(new THREE.SphereGeometry(.03 - k * .0025, 8, 6), hs2, 0, .02 - k * .046, -.135 - Math.sin(k * .5) * .012, 0, 0, 0, [1, 1, .8]);
-    put(new THREE.ConeGeometry(.02, .05, 7), std(cf.trim2, .7), 0, -.27, -.14, Math.PI);
-    for (const s of [-1, 1]) put(new THREE.ConeGeometry(.012, .13, 7), hs2, s * .1, -.05, .035, Math.PI, 0, s * -.05);
-    for (const k of [0, 1]) put(new THREE.ConeGeometry(.02, .2, 5), k ? std('#e9e2d2', .9) : std(cf.plume, .9), -.1, .15 - k * .03, -.05 - k * .03, -.5 - k * .3, 0, .35, [1, 1, .3]);
-    put(new THREE.OctahedronGeometry(.018), M.trim, 0, .064, .122);
-  } else if (cf.id === 'chon') {   // чонын толгойтой малгай, буурал сахал
-    put(headShell((a, e) => e > .52 || (a > 1.2 && e > -.75), .16), M.fur); const fw = std('#eef2f6', 1), dk = std('#20262d', .6);
-    put(new THREE.SphereGeometry(.09, 12, 9), M.fur, 0, .135, .055, 0, 0, 0, [1.05, .55, 1.1]); put(new THREE.ConeGeometry(.05, .11, 9), fw, 0, .13, .15, Math.PI / 2 + .1, 0, 0, [1, 1, .65]); put(new THREE.SphereGeometry(.016, 8, 6), dk, 0, .132, .205);
-    for (const s of [-1, 1]) { put(new THREE.ConeGeometry(.04, .11, 5), M.fur, s * .07, .215, -.03, -.15, 0, s * -.2); put(new THREE.ConeGeometry(.022, .07, 4), dk, s * .068, .21, -.008, -.1, 0, s * -.2); put(new THREE.SphereGeometry(.011, 6, 6), new THREE.MeshBasicMaterial({ color: L('#7fd0ff') }), s * .042, .163, .12); put(new THREE.ConeGeometry(.007, .03, 5), fw, s * .028, .1, .165, Math.PI); }
-    put(headShell((a, e) => e < -.58 && a < 1.5 || (a > .95 && a < 1.5 && e < -.2), .05), hair); for (const s of [-1, 1]) put(new THREE.ConeGeometry(.013, .075, 7), hs2, s * .036, -.055, .134, .1, s * .3, s * -2.2);
-    for (let k = -2; k <= 2; k++) put(new THREE.ConeGeometry(.02, .08, 6), hs2, k * .022, -.155 + Math.abs(k) * .008, .08 - Math.abs(k) * .01, Math.PI - .15, 0, k * -.12);
-  } else {   // хаадын малгай, урт сахал
-    tor(.118, .034, M.fur, .075, 0, 1, 1.15, .05); put(new THREE.ConeGeometry(.115, .2, 14), std(cf.cloth, .7), 0, .19, -.005); for (let k = 0; k < 6; k++) { const a = k / 6 * 6.283; put(new THREE.BoxGeometry(.012, .2, .012), M.trim, Math.sin(a) * .058, .185, Math.cos(a) * .058 - .005, Math.cos(a) * -.52, 0, Math.sin(a) * .52); }
-    put(new THREE.SphereGeometry(.024, 10, 8), std(cf.plume, .4, .2), 0, .3, -.005); put(new THREE.OctahedronGeometry(.026), M.trim, 0, .085, .165);
-    put(headShell((a, e) => a > 1.5 && e > -.5, .05), hair); for (const s of [-1, 1]) { put(new THREE.CylinderGeometry(.007, .005, .2, 6), std(cf.plume, .8), s * .115, -.03, -.03, 0, 0, s * .08); put(new THREE.ConeGeometry(.011, .12, 7), hs2, s * .046, -.072, .13, .05, s * .25, s * -2.6); }
-    put(new THREE.ConeGeometry(.026, .17, 8), hs2, 0, -.2, .095, Math.PI - .1); put(headShell((a, e) => e < -.72 && a < .7, .04), hair);
+    cap((a, e) => e > .6 || (a > .95 && e > .1) || (a > 1.75 && e > -.65), .06); tor(.093, .01, acc, .075, 0, 1, 1.17, .05);
+    fringe(.62, [[-.5, .1, .25], [-.2, .085, .35], [.35, .09, -.3], [.6, .11, -.15]]); for (const s of [-1, 1]) lock(s * 1.1, .15, .16, .017, s * -.05);
+    put(ball_(.038), hs2, 0, .165, -.05); put(new THREE.TorusGeometry(.026, .009, 6, 14), M.trim, 0, .14, -.04, Math.PI / 2 - .4);
+    for (let k = 0; k < 6; k++) put(ball_(.03 - k * .0025), hs2, 0, .02 - k * .046, -.135 - Math.sin(k * .5) * .012, 0, 0, 0, [1, 1, .8]);
+    put(cone(.02, .05), acc, 0, -.27, -.14, Math.PI);
+    for (const k of [0, 1]) put(cone(.02, .2, 5), k ? std('#e9e2d2', .9) : plu, -.1, .16 - k * .03, -.05 - k * .03, -.5 - k * .3, 0, .35, [1, 1, .3]);
+  } else if (cf.id === 'chon') {   // чонын толгойтой малгай, мөнгөлөг үс
+    cap((a, e) => e > .6 || (a > 1.25 && e > -.75), .15, M.fur); const fw = std('#eef2f6', 1), dk = std('#20262d', .6);
+    fringe(.6, [[-.8, .11, .1, .03], [-.5, .1, .25, .03], [-.2, .085, .35, .03], [.12, .08, -.3, .028], [.45, .1, -.25, .03], [.8, .115, -.1, .03]]); for (const s of [-1, 1]) lock(s * 1.12, .1, .17, .024, s * .05);
+    put(new THREE.SphereGeometry(.09, 12, 9), M.fur, 0, .145, .045, 0, 0, 0, [1.05, .5, 1.05]); put(cone(.045, .09, 9), fw, 0, .148, .13, Math.PI / 2 + .1, 0, 0, [1, 1, .6]); put(ball_(.014), dk, 0, .15, .175);
+    for (const s of [-1, 1]) { put(cone(.04, .11, 5), M.fur, s * .07, .215, -.03, -.15, 0, s * -.2); put(cone(.022, .07, 4), dk, s * .068, .21, -.008, -.1, 0, s * -.2); put(ball_(.01), new THREE.MeshBasicMaterial({ color: L('#7fd0ff') }), s * .042, .172, .1); }
+  } else if (cf.id === 'ayan') {   // хаадын малгай, урт үс
+    cap((a, e) => e > .5 || (a > 1.25 && e > -.75), .05); tor(.108, .026, M.fur, .092, 0, 1, 1.14, .05); put(cone(.105, .19, 14), std(cf.cloth, .7), 0, .195, -.005);
+    for (let k = 0; k < 6; k++) { const a = k / 6 * 6.283; put(new THREE.BoxGeometry(.011, .19, .011), M.trim, Math.sin(a) * .053, .19, Math.cos(a) * .053 - .005, Math.cos(a) * -.5, 0, Math.sin(a) * .5); }
+    put(ball_(.022), std(cf.plume, .4, .2), 0, .3, -.005); put(new THREE.OctahedronGeometry(.024), M.trim, 0, .1, .15);
+    for (const s of [-1, 1]) { lock(s * 1.15, .25, .2, .02, s * -.03); put(new THREE.CylinderGeometry(.007, .005, .2, 6), plu, s * .117, -.03, -.03, 0, 0, s * .08); }
+    put(cone(.075, .3, 9), hs2, 0, -.13, -.085, Math.PI + .12, 0, 0, [1, 1, .5]);
+  } else if (cf.id === 'temr') {   // бөх: хажууг хусаж орой дээрээ боосон үс
+    cap((a, e) => e > .66 || (a > 2.2 && e > .1), .05); tor(.094, .012, M.leather, .07, 0, 1, 1.17, .05); for (const a of [-.5, 0, .5]) put(ball_(.013), M.trim, Math.sin(a) * .098, .066, Math.cos(a) * .118);
+    put(ball_(.045), hs2, 0, .165, -.03, 0, 0, 0, [1, .9, 1]); put(new THREE.TorusGeometry(.03, .01, 6, 14), acc, 0, .14, -.025, Math.PI / 2 - .3); put(cone(.034, .17), hs2, 0, .1, -.12, Math.PI + .55, 0, 0, [1, 1, .7]);
+    for (const s of [-1, 1]) put(new THREE.TorusGeometry(.014, .004, 6, 12), M.trim, s * .112, -.05, -.01, 0, Math.PI / 2, 0);
+  } else if (cf.id === 'sar') {   // сарны титэм, урт үс
+    cap((a, e) => e > .55 || (a > .95 && e > -.1) || (a > 1.4 && e > -.8), .07);
+    fringe(.58, [[-.75, .13, .1, .032], [-.45, .1, .3, .032], [-.12, .075, .4, .026], [.2, .085, -.35, .028], [.5, .11, -.25, .032], [.78, .13, -.1, .032]]); for (const s of [-1, 1]) { lock(s * 1.05, .1, .3, .022, s * -.04); put(new THREE.TorusGeometry(.012, .005, 6, 12), M.trim, s * .096, -.13, .055, Math.PI / 2); put(cone(.012, .05, 6), M.trim, s * .108, -.075, 0, Math.PI); }
+    put(cone(.1, .62, 10), hs2, 0, -.24, -.095, Math.PI + .06, 0, 0, [1, 1, .42]);
+    tor(.095, .006, M.trim, .082, 0, 1, 1.17, .05); const cr = put(new THREE.TorusGeometry(.036, .009, 6, 18, Math.PI * 1.25), std('#f1ecff', .3, .4, { emissive: L('#b9a4ff'), emissiveIntensity: .5 }), 0, .128, .108); cr.rotation.z = Math.PI * .875;
+  } else if (cf.id === 'mogo') {   // могойн юүдэн
+    const gr = std(cf.cloth, .6, .1, { side: THREE.DoubleSide }); cap((a, e) => e > .62 || (a > 1.25 && e > -.85), .17, gr); cap((a, e) => a > 1.3 && e > .2, .05);
+    fringe(.62, [[-.6, .12, .2, .028], [-.3, .1, .35, .026], [.05, .075, .4, .022], [.55, .11, -.25, .028]]);
+    for (const s of [-1, 1]) { put(ball_(.085), gr, s * .115, -.06, -.075, 0, s * .5, s * .1, [.62, 1.35, .25]); put(cone(.009, .04, 5), std('#f4f1dc', .4), s * .035, .085, .14, Math.PI - .15); put(ball_(.013), new THREE.MeshBasicMaterial({ color: L('#c8ff4a') }), s * .05, .155, .09); }
+    put(ball_(.075), gr, 0, .135, .06, 0, 0, 0, [1.05, .42, 1.1]); for (let k = 0; k < 4; k++) put(new THREE.OctahedronGeometry(.02), acc, 0, .165 - k * .012, .06 - k * .06, 0, 0, 0, [.8, .5, 1.2]);
+  } else {   // сүүдэр: сэгсгэр үс, ороолт
+    const tp = std('#7a3bd0', .7); cap((a, e) => e > .55 || (a > 1.05 && e > -.05) || (a > 1.6 && e > -.7), .07);
+    fringe(.62, [[-.85, .13, .15, .032], [-.5, .14, .3, .034], [-.15, .1, .45, .03], [.55, .12, -.3, .032], [.85, .13, -.15, .032]]); lock(.18, .62, .08, .022, -.3, tp);
+    [[0, .19, -.02, -.5, 0], [-.05, .17, -.03, -.6, .5], [.05, .17, -.03, -.6, -.5], [0, .15, -.09, -1.1, 0], [-.07, .1, -.09, -1.4, .7], [.07, .1, -.09, -1.4, -.7], [0, .06, -.13, -1.9, 0]].forEach(([x, y, z, rx, rz], k) => put(cone(.036, .13, 6), k % 3 ? hs2 : tp, x, y, z, rx, 0, rz, [1, 1, .7]));
+    put(new THREE.TorusGeometry(.078, .032, 8, 18), std(cf.trim2, .9), 0, -.175, -.005, Math.PI / 2 - .15); put(new THREE.PlaneGeometry(.07, .36), std(cf.trim2, .9, 0, { side: THREE.DoubleSide }), .06, -.32, -.12, .35, 0, .12);
   }
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; if (o.material.emissive && !mats.includes(o.material)) mats.push(o.material); } });
   return { g, fm, tex };
@@ -682,7 +736,7 @@ function makeFighterModel(cf) {
   const att = (boneName, build) => { const g = new THREE.Group(); build(g); mergeKids(g, MV); B(boneName).attach(g); return g; };
   // head gear
   let HD = null; { const hb = bx('Head'), c = hb.getCenter(new THREE.Vector3()), sz = hb.getSize(new THREE.Vector3());
-    HD = buildHead(cf, M, mats); const hg = HD.g; hg.scale.setScalar(1.16); hg.position.copy(c); hg.position.y += .012; mergeKids(hg, MV); B('Head').attach(hg); }
+    HD = buildHead(cf, M, mats); const hg = HD.g; hg.scale.setScalar(1.2); hg.position.copy(c); hg.position.y += .012; mergeKids(hg, MV); B('Head').attach(hg); }
   const hipB = bx('Hips'), spB = bx('Spine'), chB = bx('Spine2');
   const wy = P('Spine').y - .015, rx = Math.max(hipB.max.x, -hipB.min.x, spB.max.x, -spB.min.x) + .018, rz = Math.max(hipB.max.z, -hipB.min.z) + .018, cz = (hipB.max.z + hipB.min.z) / 2;
   att('Hips', g => {
@@ -710,7 +764,7 @@ function makeFighterModel(cf) {
   const cape = new THREE.Mesh(new THREE.PlaneGeometry(.46, .8, 8, 5), capeM); cape.geometry.translate(0, -.4, 0); { const p = cape.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i) / .23, k = -p.getY(i) / .8; p.setX(i, p.getX(i) * (.95 + k * .5)); p.setZ(i, .1 * x * x * (1 - k * .5) * .6 + Math.sin(x * 7) * .022 * k - k * k * .05); } cape.geometry.computeVertexNormals(); } cape.castShadow = true; capeP.add(cape); B('Spine2').attach(capeP);
   for (const [sx, S] of [[1, 'Left'], [-1, 'Right']]) {
     const sp = P(S + 'Arm'), ep = P(S + 'ForeArm'), hp2 = P(S + 'Hand'), kp = P(S + 'Leg'), fp = P(S + 'Foot'), tp = P(S + 'ToeBase');
-    att(S + 'Arm', g => { const pa = ball(.1, M.plate, 1.35, .55, 1.1); pa.position.copy(sp).add(V(sx * .05, .05, 0)); pa.rotation.z = sx * .2; g.add(pa); const pa2 = ball(.09, M.leather, 1.2, .5, 1); pa2.position.copy(sp).add(V(sx * .08, .025, 0)); pa2.rotation.z = sx * .35; g.add(pa2); });
+    att(S + 'Arm', g => { const pk = cf.pad || 1, pa = ball(.1 * pk, M.plate, 1.35, .55, 1.1); pa.position.copy(sp).add(V(sx * .05, .05, 0)); pa.rotation.z = sx * .2; g.add(pa); const pa2 = ball(.09 * pk, M.leather, 1.2, .5, 1); pa2.position.copy(sp).add(V(sx * .08, .025, 0)); pa2.rotation.z = sx * .35; g.add(pa2); });
     att(S + 'ForeArm', g => { g.add(between(ep.clone().lerp(hp2, .3), hp2.clone().lerp(ep, .04), .05, .043, M.leather)); const bp = new THREE.Mesh(new THREE.BoxGeometry(.13, .02, .06), M.plate); bp.position.copy(ep).lerp(hp2, .62); bp.position.y += .045; g.add(bp); });
     att(S + 'Hand', g => { const gl = ball(.062, M.leather, 1.45, 1, 1.25); gl.position.copy(hp2).add(V(sx * .06, -.012, 0)); g.add(gl); });
     for (const k of [1, 2, 3]) { const fb = B(S + 'HandIndex' + k); if (fb) fb.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 1.25)); }
@@ -797,6 +851,11 @@ if (MOVES_OK) {
   GP.shon = pose(take(cpPose(g), at('Spell_Simple_Idle_Loop@0'), ['LC', 'LA', 'LF', 'LW']), { '+LA': [0, 0, .12], '+LF': [0, -.35, .25], '+RF': [0, .25, 0] });
   GP.chon = pose(take(cpPose(at('Sword_Idle@0')), g, ['RC', 'RA', 'RF', 'RW']), { '+S1': [.12, 0, 0], '+Hd': [-.12, 0, 0], '+LF': [0, -.9, .3] });
   GP.ayan = pose(take(cpPose(g), at('Idle_Loop@0'), ['H', 'S1', 'S2', 'S3', 'LT', 'LK', 'LP', 'LO', 'RT', 'RK', 'RP', 'RO']), { '+H': [0, -.45, 0], '+LA': [0, .1, .15], '+LF': [0, .35, 0], '+S2': [-.06, 0, 0] });
+  /* шинэ баатруудын зогсолт */
+  GP.temr = pose(g, { H: [.12, -.15, 0], S1: [.28, 0, 0], S2: [.15, 0, 0], Hd: [-.32, .1, 0], LT: [-.8, 0, .42], LK: [1.15, 0, 0], LP: [-.4, 0, 0], RT: [-.1, 0, -.5], RK: [1.0, 0, 0], RP: [-.5, 0, 0], LA: [-.35, -1.05, -.35], LF: [0, -.75, .2], RA: [-.35, .95, .4], RF: [0, .95, -.2] });
+  GP.sar = pose(take(cpPose(g), at('Idle_Loop@0'), LEGS), { H: [0, -.55, 0], S1: [-.02, 0, 0], Hd: [0, .5, 0], LT: [-.4, 0, .06], LK: [.4, 0, 0], RT: [.12, 0, -.1], RK: [.25, 0, 0], RP: [-.2, 0, 0], LA: [-.3, -.75, -.25], LF: [0, -.35, .35], RA: [0, .7, .95], RF: [0, 1.85, -.1] });
+  GP.mogo = pose(g, { H: [.05, -.5, 0], S1: [.18, .1, 0], S2: [.08, 0, 0], Hd: [-.2, .4, 0], LT: [-.75, 0, .15], LK: [1.05, 0, 0], LP: [-.3, 0, 0], RT: [.05, 0, -.25], RK: [.95, 0, 0], RP: [-.5, 0, 0], LA: [-.45, -.95, -.1], LF: [0, -.55, .5], LW: [0, 0, -1.0], RA: [-.2, .85, .5], RF: [0, 1.9, -.5], RW: [0, 0, 1.0] });
+  GP.suud = pose(g, { H: [.2, -.75, 0], S1: [.3, 0, 0], S2: [.12, 0, 0], Hd: [-.4, .7, 0], LT: [-1.0, 0, .2], LK: [1.3, 0, 0], LP: [-.3, 0, 0], RT: [.15, 0, -.35], RK: [1.0, 0, 0], RP: [-.5, 0, 0], LA: [0, -1.0, -.75], LF: [0, -1.7, 0], RA: [0, -.45, .55], RF: [0, .5, 0] });
   /* өшиглөлт: ташаагаа эргүүлж хажуугаар */
   const ch = P({ H: [-.1, .75, 0], S1: [.15, -.2, 0], RT: [-1.75, 0, -.45], RK: [2.1, 0, 0], RP: [.2, 0, 0], LT: [-.12, -.3, .05], LK: [.3, 0, 0], LP: [-.15, 0, 0] });
   const ex = P({ H: [-.12, 1.35, -.42], S1: [0, -.35, -.12], S2: [0, -.3, 0], N: [0, -.35, .15], Hd: [0, -.3, .15], RT: [-.12, 0, -1.72], RK: [.06, 0, 0], RP: [-.35, 0, 0], LT: [-.05, -.5, .42], LK: [.12, 0, 0], LP: [-.05, 0, -.1], RA: [.2, .35, 1.0], RF: [0, 1.0, 0] });
@@ -857,8 +916,13 @@ if (MOVES_OK) {
   mkClip('win_shon', [[0, g], [.4, pose(st, { LA: [0, -.95, -.6], LF: [0, -1.5, 0], RA: [0, .95, .6], RF: [0, 1.5, 0] })], [.9, pose(st, { S1: [.5, 0, 0], S2: [.2, 0, 0], N: [.15, 0, 0], LA: [0, -.95, -.6], LF: [0, -1.5, 0], RA: [0, .95, .6], RF: [0, 1.5, 0] })], [1.5, pose(st, { S1: [0, 0, 0], LA: [0, -.95, -.6], LF: [0, -1.5, 0], RA: [0, .95, .6], RF: [0, 1.5, 0] })]]);
   mkClip('win_chon', [[0, g], [.4, pw0], [.8, pose(pw1, { S1: [-.35, 0, 0], N: [-.3, 0, 0], Hd: [-.55, 0, 0], LA: [0, .35, -.65], LF: [0, -.6, 0], RA: [0, -.35, .65], RF: [0, .6, 0] }), 'out'], [1.7, pose(pw1, { S1: [-.38, 0, 0], N: [-.3, 0, 0], Hd: [-.6, 0, 0], LA: [0, .4, -.6], LF: [0, -.5, 0], RA: [0, -.4, .6], RF: [0, .5, 0] })]]);
   mkClip('win_ayan', [[0, g], [.5, pose(st, { S1: [-.06, 0, 0], LA: [0, -.95, -.95], LF: [0, -1.6, -.2], RA: [0, .95, .95], RF: [0, 1.6, .2], Hd: [-.12, 0, 0] })], [1.6, pose(st, { S1: [-.1, 0, 0], LA: [0, -.95, -.92], LF: [0, -1.6, -.2], RA: [0, .95, .92], RF: [0, 1.6, .2], Hd: [-.16, 0, 0] })]]);
+  const eag = (z, y) => pose(st, { H: [.05, 0, 0], S1: [-.08, 0, 0], Hd: [-.15, 0, 0], LA: [0, y, z], LF: [0, -.25, z * .5], RA: [0, -y, -z], RF: [0, .25, -z * .5], LT: [-.3, 0, .25], LK: [.45, 0, 0], RT: [-.1, 0, -.25], RK: [.45, 0, 0] });
+  mkClip('win_temr', [[0, g], [.45, eag(-.35, -.1)], [.95, eag(.35, 0)], [1.45, eag(-.35, -.1)], [1.95, eag(.3, 0)]]);
+  mkClip('win_sar', [[0, g], [.5, pose(st, { H: [0, -.2, 0], S1: [-.05, 0, .05], RA: [0, .35, .8], RF: [0, 1.9, .2], LA: [0, -.2, .5], LF: [0, -.5, .5], Hd: [-.1, .1, .1] }), 'out'], [1.5, pose(st, { H: [0, -.2, 0], S1: [-.08, 0, .06], RA: [0, .35, .8], RF: [0, 1.9, .2], LA: [0, -.15, .7], LF: [0, -.4, .5], Hd: [-.16, .1, .12] })]]);
+  mkClip('win_mogo', [[0, g], [.5, pose(st, { S1: [.15, 0, 0], LA: [0, -.8, -.3], LF: [0, -1.5, .4], RA: [0, .8, .3], RF: [0, 1.5, -.4], Hd: [0, 0, .2] })], [1.1, pose(st, { S1: [-.12, 0, 0], LA: [0, -.2, -.55], LF: [0, -.7, .3], RA: [0, .2, .55], RF: [0, .7, -.3], Hd: [-.1, 0, -.2] }), 'out'], [1.7, pose(st, { S1: [-.1, 0, 0], LA: [0, -.2, -.5], LF: [0, -.8, .3], RA: [0, .2, .5], RF: [0, .8, -.3], Hd: [-.1, 0, .12] })]]);
+  mkClip('win_suud', [[0, g], [.45, pose(st, { H: [0, .5, 0], S1: [.1, 0, 0], LA: [0, -.9, -.9], LF: [0, -1.7, -.2], RA: [0, .9, .9], RF: [0, 1.7, .2], Hd: [.12, -.4, 0] }), 'out'], [1.5, pose(st, { H: [0, .5, 0], S1: [.02, 0, 0], LA: [0, -.9, -.9], LF: [0, -1.7, -.2], RA: [0, .9, .9], RF: [0, 1.7, .2], Hd: [-.05, -.5, 0] })]]);
   const dz = at('Idle_Loop@0'); mkClip('dizzy', [0, .5, 1, 1.5, 2].map((t, i) => [t, pose(dz, { H: [.12, 0, [0, .1, 0, -.1, 0][i]], S1: [.3, [0, .1, 0, -.1, 0][i], [.12, 0, -.12, 0, .12][i]], Hd: [.25, 0, [.25, 0, -.25, 0, .25][i]], LT: [-.35, 0, .12], LK: [.6, 0, 0], RT: [-.1, 0, -.15], RK: [.55, 0, 0] })]));
-  for (const k of ['bars', 'shon', 'chon', 'ayan', 'block', 'cblock', 'crouch', 'air']) mkClip('G_' + k, [[0, GP[k]], [.04, GP[k]]]);
+  for (const k of ['bars', 'shon', 'chon', 'ayan', 'temr', 'sar', 'mogo', 'suud', 'block', 'cblock', 'crouch', 'air']) mkClip('G_' + k, [[0, GP[k]], [.04, GP[k]]]);
   mkClip('rise', [1.7, 1.45, 1.25, 1.1, .95, .75].map((t, i) => [i * .085, at('Death01@' + t), 'lin']).concat([[.6, g]]));
 }
 /* хөлийг явах хөдөлгөөнөөс, гар, цээжийг зогсолтоос */
@@ -869,7 +933,11 @@ const CFG = [
   { id: 'bars', skin: '#b07a52', name: 'Галт Барс', sp: 'Галт бөмбөг', fin: 'Галт багана', spd: 1, pow: 1, cloth: '#7a1f1a', cloth2: '#3a1a14', plate: '#a8834a', leather: '#3a2618', mask: '#b8925a', maskMetal: .8, trim: '#d9b25a', trim2: '#c23b22', cape: '#5a1612', fur: '#5a4030', plume: '#c22a1a', eyes: '#ffb347', helm: 'spike', fx: '#ff9a3a' },
   { id: 'shon', skin: '#c49272', name: 'Хар Шонхор', sp: 'Салхин ир', fin: 'Хар хуй салхи', spd: 1.15, pow: .9, cloth: '#1e3b3f', cloth2: '#151d1f', plate: '#5f6b74', leather: '#2a2420', mask: '#d6cfc0', maskMetal: .05, trim: '#8fa3ad', trim2: '#2fb8a8', cape: '#14292c', fur: '#4a3c30', plume: '#2fb8a8', eyes: '#7ff5e6', helm: 'crest', fx: '#7ff5e6' },
   { id: 'chon', skin: '#d2a586', name: 'Мөсөн Чоно', sp: 'Мөсөн жад', fin: 'Мөнх цас', spd: 1, pow: 1, cloth: '#24467a', cloth2: '#18243a', plate: '#9fb2c4', leather: '#2a2a30', mask: '#e8eef4', maskMetal: .3, trim: '#cfe6ff', trim2: '#7fc4ff', cape: '#1c3456', fur: '#d8dde2', plume: '#7fc4ff', eyes: '#9fe0ff', helm: 'hood', fx: '#a8e4ff' },
-  { id: 'ayan', skin: '#9c6a46', name: 'Аянгын Хаан', sp: 'Тэнгэрийн аянга', fin: 'Тэнгэрийн шийтгэл', spd: .92, pow: 1.15, cloth: '#5a1630', cloth2: '#2a0e18', plate: '#c9a24a', leather: '#2e1a14', mask: '#d9b25a', maskMetal: .85, trim: '#f3d27a', trim2: '#f7c948', cape: '#3a0e1e', fur: '#3a2418', plume: '#d62b2b', eyes: '#fff2a8', helm: 'crown', fx: '#fff2a8' }
+  { id: 'ayan', skin: '#9c6a46', name: 'Аянгын Хаан', sp: 'Тэнгэрийн аянга', fin: 'Тэнгэрийн шийтгэл', spd: .92, pow: 1.15, cloth: '#5a1630', cloth2: '#2a0e18', plate: '#c9a24a', leather: '#2e1a14', mask: '#d9b25a', maskMetal: .85, trim: '#f3d27a', trim2: '#f7c948', cape: '#3a0e1e', fur: '#3a2418', plume: '#d62b2b', eyes: '#fff2a8', helm: 'crown', fx: '#fff2a8' },
+  { id: 'temr', skin: '#b98258', name: 'Төмөр Бөх', sp: 'Чулуун сум', fin: 'Хадан булш', spd: .85, pow: 1.2, cloth: '#5a4a24', cloth2: '#2c2414', plate: '#8b8f94', leather: '#3d2814', mask: '#8b8f94', maskMetal: .8, trim: '#d8b46a', trim2: '#3f7a4a', cape: '#3a3018', fur: '#6b5238', plume: '#3f7a4a', eyes: '#ffcf8a', helm: 'spike', fx: '#e0a35a', pad: 1.2, sz: [1.12, 1.04, 1.12] },
+  { id: 'sar', skin: '#e3b596', name: 'Сарны Туяа', sp: 'Сарны сум', fin: 'Сарны шүүлт', spd: 1.2, pow: .88, cloth: '#5a4a9a', cloth2: '#2c2450', plate: '#d5d0ea', leather: '#3a3050', mask: '#e6e0ff', maskMetal: .3, trim: '#e8ddff', trim2: '#e07aa8', cape: '#3a2f70', fur: '#f0ecfa', plume: '#e07aa8', eyes: '#c9b6ff', helm: 'crest', fx: '#c9b6ff', pad: .7, sz: [.9, .96, .9] },
+  { id: 'mogo', skin: '#b58a62', name: 'Хорт Могой', sp: 'Хорт бөмбөг', fin: 'Могойн ороолт', spd: 1.1, pow: .95, cloth: '#2c5a26', cloth2: '#16241a', plate: '#6f8a3a', leather: '#22281a', mask: '#6f8a3a', maskMetal: .3, trim: '#c8d85a', trim2: '#a8c83a', cape: '#1c3a1c', fur: '#2c4a26', plume: '#a8c83a', eyes: '#c8ff4a', helm: 'hood', fx: '#8dff5a', pad: .85 },
+  { id: 'suud', skin: '#d0a080', name: 'Шөнийн Сүүдэр', sp: 'Сүүдрийн ир', fin: 'Мөнхийн шөнө', spd: 1.18, pow: .92, cloth: '#2a2138', cloth2: '#15111d', plate: '#4a4260', leather: '#1c1724', mask: '#4a4260', maskMetal: .4, trim: '#a98bd0', trim2: '#7a2fd0', cape: '#1c1428', fur: '#241c30', plume: '#7a2fd0', eyes: '#d06bff', helm: 'crest', fx: '#c77bff', pad: .8, sz: [.96, .99, .96] }
 ];
 
 /* ---------- poses ---------- */
@@ -919,6 +987,7 @@ const ST = {
   chon: { g: { sp: [.42, .4, 0], hd: -.42, shL: [-1, 0, .65], elL: -1, shR: [-.75, 0, -.7], elR: -1.2, hipL: -.9, knL: 1.2, hipR: .3, knR: 1 }, w: { sp: [-.4, 0, 0], hd: .65, shL: [.45, 0, .6], elL: -.9, shR: [.45, 0, -.6], elR: -.9, hipL: -.25, knL: .5, hipR: .25, knR: .5 } },
   ayan: { g: { sp: [-.05, .4, 0], hd: 0, shL: [-1.2, 0, .3], elL: -1.05, shR: [.1, 0, -.45], elR: -1.35, hipL: -.26, knL: .2, hipR: .28, knR: .2 }, w: { sp: [-.15, 0, 0], hd: .2, shL: [-1.1, 0, 1.15], elL: -.5, shR: [-1.1, 0, -1.15], elR: -.5, hipL: -.2, knL: .1, hipR: .2, knR: .1 } }
 };
+ST.temr = ST.chon; ST.sar = ST.ayan; ST.mogo = ST.shon; ST.suud = ST.chon;
 function mixPose(a, b) { for (const k in b) { if (Array.isArray(b[k])) { a[k][0] = b[k][0]; a[k][1] = b[k][1]; a[k][2] = b[k][2]; } else a[k] = b[k]; } return a; }
 function idle(f) {
   const p = mixPose(f.tp, f.G0), tired = f.hp < 30 ? 1.9 : 1, s = Math.sin(T * 3.4 * (tired > 1 ? 1.25 : 1) + f.i * 2), c = Math.cos(T * 3.4 + f.i * 2);
@@ -965,7 +1034,14 @@ const vib = ms => { if (+O.vib && navigator.vibrate && (!navigator.userActivatio
 const held = {}, edge = {};
 const KEYMAP = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd', KeyA: 'l', KeyD: 'r', KeyW: 'u', KeyS: 'd', KeyJ: 'A', KeyK: 'B', KeyL: 'C', KeyI: 'D' };
 function press(k, on) { if (on && !held[k]) edge[k] = true; held[k] = on; document.querySelectorAll(`.pad [data-k="${k}"]`).forEach(b => b.classList.toggle('on', on)); }
-document.querySelectorAll('.pad button').forEach(b => {
+{ /* чиглэл: хуруугаа өргөлгүй гулсуулж болно, булан нь хоёр чиглэл зэрэг */
+  const dp = $('dpad'), ids = new Map(), upd = () => { const on = {}; for (const v of ids.values()) for (const k of v) on[k] = 1; for (const k of 'lrud') if (!!held[k] !== !!on[k]) press(k, !!on[k]); };
+  const rd = e => { const q = dp.getBoundingClientRect(), x = (e.clientX - q.left - q.width / 2) / q.width, y = (e.clientY - q.top - q.height / 2) / q.height; if (Math.hypot(x, y) < .1) return ''; const n = Math.round(Math.atan2(y, x) / (Math.PI / 4)); return { 0: 'r', 1: 'rd', 2: 'd', 3: 'ld', 4: 'l', '-4': 'l', '-3': 'lu', '-2': 'u', '-1': 'ru' }[n]; };
+  dp.addEventListener('pointerdown', e => { e.preventDefault(); au(); try { dp.setPointerCapture(e.pointerId); } catch (x) {} ids.set(e.pointerId, rd(e)); upd(); vib(6); });
+  dp.addEventListener('pointermove', e => { if (ids.has(e.pointerId)) { ids.set(e.pointerId, rd(e)); upd(); } });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) dp.addEventListener(ev, e => { if (ids.delete(e.pointerId)) upd(); }); dp.addEventListener('contextmenu', e => e.preventDefault());
+}
+document.querySelectorAll('#abcd button').forEach(b => {
   const k = b.dataset.k;
   b.addEventListener('pointerdown', e => { e.preventDefault(); au(); if (b.setPointerCapture) b.setPointerCapture(e.pointerId); press(k, true); if ('ABC'.includes(k)) vib(8); });
   for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, () => press(k, false));
@@ -1003,7 +1079,7 @@ const FC = new Map();
 function mkFighter(cf, i) {
   let F = FC.get(cf.id);   // нэг дайчныг нэг л удаа угсарна
   if (!F) {
-    F = HUMAN ? makeFighterModel(cf) : makeFighter(cf); FC.set(cf.id, F); F.root.rotation.order = 'YXZ';
+    F = HUMAN ? makeFighterModel(cf) : makeFighter(cf); FC.set(cf.id, F); F.root.rotation.order = 'YXZ'; if (cf.sz) F.root.scale.set(...cf.sz);
     if (!F.tips) F.tips = { R: F.armR.hand || F.armR.el, L: F.armL.hand || F.armL.el, F: F.legL.ft };
     for (const m of F.mats) m.userData.c0 = m.color.clone();
     F.trail = makeTrail(cf.fx); F.blob = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .95), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false })); F.blob.rotation.x = -Math.PI / 2; F.blob.position.y = .015;
@@ -1011,18 +1087,18 @@ function mkFighter(cf, i) {
   for (const m of F.mats) { m.color.copy(m.userData.c0); m.emissive.setRGB(0, 0, 0); m.emissiveIntensity = 1; }
   F.blob.visible = !+O.gfx; F.root.visible = true; F.trail.fade = 0; F.trail.pts.length = 0; F.trail.me.visible = false; scene.add(F.root, F.blob, F.trail.me);
   const G0 = Object.assign(clone(PS.guard), clone(ST[cf.id].g)), W0 = Object.assign(clone(PS.win), clone(ST[cf.id].w));
-  return { G0, W0, tp: clone(PS.guard), rage: 0, hk: 'hit', cf, F, i, x: 0, y: 0, vx: 0, vy: 0, face: 1, hp: 100, trail: 100, act: null, queue: null, stun: 0, down: 0, block: false, crouch: false, cd: 0, slow: 0, flash: 0, ko: false, win: false, dizzy: false, lock: false, char: false, combo: 0, comboT: 0, pose: clone(PS.guard), wt: 0, ai: { t: 0, hold: {}, blk: 0 }, an: F.rig ? newAn(cf.id) : null, frz: 0, spin: 0, hid: false, cdM: 1.8 };
+  return { G0, W0, tp: clone(PS.guard), rage: 0, hk: 'hit', cf, F, i, x: 0, y: 0, vx: 0, vy: 0, face: 1, hp: 100, trail: 100, act: null, queue: null, stun: 0, down: 0, block: false, crouch: false, cd: 0, slow: 0, flash: 0, ko: false, win: false, dizzy: false, lock: false, char: false, combo: 0, comboT: 0, pose: clone(PS.guard), wt: 0, ai: { t: 0, hold: {}, blk: 0 }, an: F.rig ? newAn(cf.id) : null, frz: 0, psn: 0, spin: 0, hid: false, cdM: 1.8 };
 }
 function buildFighters() {
   for (const f of fighters) scene.remove(f.F.root, f.F.blob, f.F.trail.me);
-  const p2 = G.tw ? G.tw.list[G.tw.i] : SEL.p2 < 0 ? [0, 1, 2, 3].filter(i => i !== SEL.p1)[Math.random() * 3 | 0] : SEL.p2;
+  const p2 = G.tw ? G.tw.list[G.tw.i] : SEL.p2 < 0 ? CFG.map((c, i) => i).filter(i => i !== SEL.p1)[Math.random() * (CFG.length - 1) | 0] : SEL.p2;
   fighters = [mkFighter(CFG[SEL.p1], 0), mkFighter(CFG[p2], 1)];
   fighters.forEach((f, i) => { $('n' + (i + 1)).textContent = f.cf.name; $('s' + (i + 1)).style.setProperty('--c', f.cf.fx); $('p' + (i + 1)).style.backgroundImage = 'var(--pt-' + f.cf.id + ')'; $('p' + (i + 1)).style.borderColor = f.cf.fx; });
   placeFighters();
 }
 function placeFighters() {
   fighters.forEach((f, i) => {
-    Object.assign(f, { x: i ? 1.6 : -1.6, y: 0, vx: 0, vy: 0, face: i ? -1 : 1, hp: 100, trail: 100, act: null, queue: null, stun: 0, down: 0, block: false, crouch: false, cd: 0, slow: 0, flash: 0, ko: false, win: false, dizzy: false, lock: false, combo: 0, comboT: 0, pose: clone(f.G0), frz: 0, spin: 0, hid: false }); f.F.root.visible = true; if (f.an) f.an = newAn(f.cf.id);
+    Object.assign(f, { x: i ? 1.6 : -1.6, y: 0, vx: 0, vy: 0, face: i ? -1 : 1, hp: 100, trail: 100, act: null, queue: null, stun: 0, down: 0, block: false, crouch: false, cd: 0, slow: 0, flash: 0, ko: false, win: false, dizzy: false, lock: false, combo: 0, comboT: 0, pose: clone(f.G0), frz: 0, psn: 0, spin: 0, hid: false }); f.F.root.visible = true; if (f.an) f.an = newAn(f.cf.id);
     f.F.root.rotation.set(0, 0, 0); f.F.root.position.set(f.x, 0, 0); f.F.stars.visible = false;
     if (f.F.rig) animate(f, .016); else applyPose(f.F, f.pose, 0);
   });
@@ -1071,6 +1147,14 @@ function fireSpecial(f, o) {
     const sp = new THREE.Mesh(new THREE.ConeGeometry(.08, .8, 8), std('#e9f7ff', .1, .2, { emissive: L('#6fc4ff'), emissiveIntensity: .8 })); sp.rotation.z = -f.face * Math.PI / 2; g.add(sp);
     P.halo = new THREE.Group(); P.halo.add(spr(glowTex, '#7fc4ff', .9, 1.3), spr(starTex, '#e9f7ff', .8, .7)); g.add(P.halo);
     g.userData.pl = grab(g, col, 2, 3);
+  } else if (id === 'temr') {
+    Object.assign(P, { vx: f.face * 6, dmg: 12, kb: 5, r: .5 }); P.rot = new THREE.Mesh(new THREE.DodecahedronGeometry(.27), rockM); P.rot.castShadow = true; g.add(P.rot, spr(glowTex, '#c98a4a', .35, 1.3));
+  } else if (id === 'sar') {
+    Object.assign(P, { vx: f.face * 11.5, dmg: 8, kb: 2.5, r: .45 }); const m = moonArrow(1.25); if (f.face < 0) m.rotation.z = Math.PI; g.add(m);
+  } else if (id === 'mogo') {
+    Object.assign(P, { vx: f.face * 7, dmg: 6, kb: 2, psn: 3.5, r: .45 }); P.halo = new THREE.Group(); P.halo.add(spr(glowTex, '#4fc21f', .95, 1.3), spr(glowTex, '#c8ff6a', 1, .65)); g.add(P.halo); for (let k = 0; k < 3; k++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.1 - k * .02, 8, 6), new THREE.MeshBasicMaterial({ color: L('#6fd42a') })); b.position.set(-f.face * k * .17, Math.sin(k * 2) * .07, 0); g.add(b); }
+  } else if (id === 'suud') {
+    Object.assign(P, { vx: f.face * 10.5, dmg: 9, kb: 2.5, r: .45 }); for (let k = -1; k <= 1; k++) { const b = new THREE.Mesh(new THREE.OctahedronGeometry(.1), darkM); b.scale.set(2.4, .45, .5); b.position.set(-f.face * Math.abs(k) * .22, k * .2, 0); g.add(b); } const w = spr(glowTex, '#9a4bff', .75, 1.2); w.scale.set(1.7, .8, 1); g.add(w);
   } else {
     Object.assign(P, { x: o.x, y: .02, dmg: 13, kb: 3, life: 1.2, r: .65 });
     const ring = new THREE.Mesh(new THREE.RingGeometry(.45, .6, 32), add('#fff2a8', THREE.AdditiveBlending, .8)); ring.rotation.x = -Math.PI / 2; g.add(ring);
@@ -1090,12 +1174,41 @@ function wave(x, col, size = 2.6, life = .45, y = .04) { const m = new THREE.Mes
 function boom(x, y, c1, c2, sz = 1) { const g = new THREE.Group(), a = spr(glowTex, c1, 1, 1), b = spr(glowTex, '#ffffff', 1, .5); g.add(a, b); g.position.set(x, y, .15); addFx(g, .32, e => { const k = e.t / .32; a.scale.setScalar(sz * (.8 + 2 * k)); b.scale.setScalar(sz * (.7 + .5 * k)); a.material.opacity = 1 - k; b.material.opacity = Math.max(0, 1 - k * 2); }); impact(x, y, c1, 1.5 * sz); burst(x, y, 0, 26, c1, 1.3 * sz); burst(x, y, 0, 14, c2, 1 * sz); }
 function fireCol(x, h = 2.3) { const g = new THREE.Group(), S = []; for (let i = 0; i < 6; i++) { const s = spr(flameTex, ['#ff4a12', '#ff8a2a', '#ffd070'][i % 3], .95); s.userData.p = i; g.add(s); S.push(s); } const gl = spr(glowTex, '#ff6a1a', .7, 2.4); gl.position.y = .7; g.add(gl); g.position.set(x, 0, .05); addFx(g, .75, (e, dt) => { const k = Math.min(1, e.t / .12) * Math.min(1, (.75 - e.t) / .3); S.forEach((s, i) => { const q = (e.t * 2.6 + i / 6) % 1; s.position.set(Math.sin(i * 2.4 + e.t * 12) * .2, h * k * (.2 + q * .55), 0); s.scale.set(.75 * k * (1.2 - q * .6), h * .75 * k, 1); s.material.opacity = .95 * k * (1 - q * .5); }); gl.material.opacity = .7 * k; burst(x + (Math.random() - .5) * .5, .2, 0, 1, '#ff9a3a', .3, 4, -2); }); wave(x, '#ff7a2a', 1.7); noise(.35, 900, .3); }
 const iceM = std('#d4f0ff', .12, .1, { emissive: L('#3f9fe0'), emissiveIntensity: .45, transparent: true, opacity: .9, flatShading: true });
-function iceSpikes(x, sz = 1) { const g = new THREE.Group(); [[0, 1.35, 0], [-.2, .85, .35], [.2, .95, -.3], [-.05, .7, .3], [.1, .6, -.5]].forEach(([dx, h, r], i) => { const m = new THREE.Mesh(new THREE.ConeGeometry(.13, h, 5), iceM); m.geometry.translate(0, h / 2, 0); m.position.set(dx, 0, (i % 2 ? .14 : -.1)); m.rotation.z = -r; g.add(m); }); g.position.x = x; addFx(g, 1.05, e => { const k = e.t < .1 ? e.t / .1 : e.t > .85 ? Math.max(.01, 1 - (e.t - .85) / .2) : 1; g.scale.set(sz, sz * Math.max(.01, k), sz); if (e.t > .85 && !e.b) { e.b = 1; burst(x, .5, 0, 16, '#cfeeff', .8); } }); wave(x, '#8fd4ff', 1.3); burst(x, .2, 0, 10, '#e9f7ff', .8); }
+function iceSpikes(x, sz = 1, mt = iceM, c1 = '#cfeeff', c2 = '#8fd4ff') { const g = new THREE.Group(); [[0, 1.35, 0], [-.2, .85, .35], [.2, .95, -.3], [-.05, .7, .3], [.1, .6, -.5]].forEach(([dx, h, r], i) => { const m = new THREE.Mesh(new THREE.ConeGeometry(.13, h, 5), mt); m.geometry.translate(0, h / 2, 0); m.position.set(dx, 0, (i % 2 ? .14 : -.1)); m.rotation.z = -r; g.add(m); }); g.position.x = x; addFx(g, 1.05, e => { const k = e.t < .1 ? e.t / .1 : e.t > .85 ? Math.max(.01, 1 - (e.t - .85) / .2) : 1; g.scale.set(sz, sz * Math.max(.01, k), sz); if (e.t > .85 && !e.b) { e.b = 1; burst(x, .5, 0, 16, c1, .8); } }); wave(x, c2, 1.3); burst(x, .2, 0, 10, c1, .8); }
 function tornado(x0, life, upd) { const g = new THREE.Group(), T3 = []; for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(.42 + i * .2, .24 + i * .19, .8, 18, 1, true), new THREE.MeshBasicMaterial({ map: swirlTex, color: L(i % 2 ? '#d8fff8' : '#5fe0d0'), transparent: true, opacity: .75, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); m.position.y = .4 + i * .62; g.add(m); T3.push(m); } g.position.x = x0; addFx(g, life, (e, dt) => { const k = Math.min(1, e.t / .2) * Math.min(1, (life - e.t) / .25); T3.forEach((m, i) => { m.rotation.y -= dt * (13 - i * 1.6); m.position.x = Math.sin(e.t * 6 + i) * .08 * i; m.material.opacity = .75 * k; m.scale.set(k, 1, k); }); if (upd) upd(e, dt, g); burst(g.position.x + (Math.random() - .5), .1, 0, 1, '#a8fff0', .4, 5, -1); }); return g; }
 function strike(f, x, A) { addFx(boltObj(x), .28, e => { e.obj.visible = Math.floor(e.t * 30) % 2 === 0; }); boom(x, .25, '#ffe27a', '#ffffff', .8); wave(x, '#fff2a8', 2); snd('bolt'); G.shake = Math.max(G.shake, .3); flash(.12); hitAt(f, x, .75, A); }
 const trailGlow = (f, c, y = 1) => { const s = spr(glowTex, c, .8, 1.1); s.position.set(f.x, y + f.y, 0); addFx(s, .28, e => { s.material.opacity = .8 * (1 - e.t / .28); s.scale.setScalar(1.1 - e.t * 2); }); };
 const every = (f, k, dt) => { const a = f.act, n = Math.floor(a.t / k), p = Math.floor((a.t - dt) / k); return n !== p; };
+const rockM = std('#8a6a48', .9, .05, { flatShading: true }), darkM = std('#2a1046', .35, .2, { emissive: L('#7a22d8'), emissiveIntensity: .55, flatShading: true }), moonM = () => new THREE.MeshBasicMaterial({ color: L('#e6deff'), transparent: true, opacity: 1, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false });
+const cresG = (() => { const s = new THREE.Shape(); s.absarc(0, 0, 1, -1.9, 1.9, false); s.quadraticCurveTo(.42, 0, Math.cos(1.9), -Math.sin(1.9)); return new THREE.ShapeGeometry(s, 18); })();
+function crescent(r) { const g = new THREE.Group(), m = new THREE.Mesh(cresG, moonM()); m.scale.setScalar(r); g.add(m, spr(glowTex, '#8f6bff', .8, r * 3.2)); return g; }
+function moonArrow(k = 1) { const g = new THREE.Group(), s = spr(glowTex, '#a98bff', .8, .7 * k), b = new THREE.Mesh(new THREE.CylinderGeometry(.018 * k, .018 * k, .9 * k, 5), moonM()), h = new THREE.Mesh(new THREE.ConeGeometry(.06 * k, .2 * k, 6), moonM()); b.rotation.z = h.rotation.z = -Math.PI / 2; h.position.x = .5 * k; s.position.x = .4 * k; g.add(b, h, s); return g; }
+function rock(f, x, sz, A) { const m = new THREE.Mesh(new THREE.DodecahedronGeometry(sz), rockM); m.castShadow = true; addFx(m, .36, e => { const k = Math.min(1, e.t / .34); m.position.set(x, sz + (1 - k * k) * 5.5, 0); m.rotation.set(e.t * 7, e.t * 5, 0); if (k > .88 && !e.h) { e.h = 1; burst(x, .4, 0, 22, '#c9a273', 1.3); burst(x, .4, 0, 10, '#8a6a48', 1); wave(x, '#e0a35a', 1.4 + sz * 2.4); noise(.35, 380, .55); G.shake = sz > .6 ? .55 : .25; if (A) hitAt(f, x, .55 + sz * .5, A); } }); }
+function slash(x, y, r, c, len, life) { const g = new THREE.Group(), mk = (w, col) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: glowTex, color: L(col), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); m.scale.set(len, w, 1); g.add(m); return m; }, a = mk(.42, c), b = mk(.13, '#ffffff'); g.position.set(x, y, .3); g.rotation.z = r; addFx(g, life, e => { const k = e.t / life; a.scale.set(len * Math.min(1, .3 + k * 3), .42 * (1 - k), 1); b.scale.set(len * Math.min(1, .3 + k * 3), .13 * (1 - k), 1); a.material.opacity = b.material.opacity = 1 - k * k; }); }
+function snake(o, life) {   // өрсөлдөгчийг ороох аварга могой
+  const pts = []; for (let i = 0; i <= 26; i++) { const k = i / 26, q = k * 15; pts.push(new THREE.Vector3(Math.cos(q) * (.62 - k * .12), .08 + k * 1.75, Math.sin(q) * (.55 - k * .1))); } pts.push(new THREE.Vector3(.35, 2.15, .55));
+  const g = new THREE.Group(), m = std('#3f9a24', .45, .1, { emissive: L('#2f8a12'), emissiveIntensity: .45, flatShading: true }), tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 110, .085, 7), body = new THREE.Mesh(tg, m), hd = new THREE.Group(), hm = new THREE.Mesh(new THREE.SphereGeometry(.15, 9, 7), m); hm.scale.set(1.05, .65, 1.35); hd.add(hm);
+  for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.03, 6, 6), new THREE.MeshBasicMaterial({ color: L('#ffe45a') })), t = new THREE.Mesh(new THREE.ConeGeometry(.015, .09, 5), new THREE.MeshBasicMaterial({ color: 0xffffff })); e.position.set(s * .08, .06, .12); t.position.set(s * .05, -.1, .14); t.rotation.x = Math.PI; hd.add(e, t); }
+  hd.position.set(.38, 2.18, .62); g.add(body, hd, spr(glowTex, '#6fdc3a', .35, 3)); g.children[2].position.y = 1; const n = tg.index.count; noise(.5, 2600, .25, 'highpass');
+  addFx(g, life, e => { const k = Math.min(1, e.t / .3), out = Math.min(1, (life - e.t) / .2); g.position.set(o.x, o.y, 0); g.rotation.y = -e.t * 1.6; tg.setDrawRange(0, Math.floor(n * k / 3) * 3); hd.visible = k >= 1; const sq = (1 - .1 * Math.max(0, Math.sin(e.t * 13))) * out; g.scale.set(sq, out, sq); }); return { g };
+}
 Object.assign(AT, {
+  temr_n: { nm: 'Чулуун сум', cl: 'throw', c0: .02, cs: .31, dur: .76, a0: .3, a1: .3, proj: true, cd: 1.7 },
+  temr_f: { nm: 'Бухын мөргөлт', cl: 'rush', c0: 0, cs: .22, dur: .82, a0: .22, a1: .54, run: 7.5, dmg: 13, range: 1.05, stun: .55, kb: 8, h: 1.1, big: true, tp: 'L', cd: 2.4, tick: (f, o, dt) => { if (f.act.t > .16 && f.act.t < .54) { burst(f.x - f.face * .3, .08, 0, 3, '#c9a273', .7, 1.4); if (every(f, .06, dt)) { trailGlow(f, '#c98a4a', .9); G.shake = Math.max(G.shake, .08); } } } },
+  temr_d: { nm: 'Газрын чичирхийлэл', cl: 'slam', c0: 0, cs: .34, dur: .96, a0: .32, a1: .32, proj: true, cd: 2.7, cast: f => { G.shake = .5; noise(.5, 260, .6); wave(f.x, '#e0a35a', 4.4, .5); burst(f.x, .1, 0, 26, '#c9a273', 1.4, 2); for (const s of [f.face, -f.face]) for (let i = 0; i < (s === f.face ? 3 : 1); i++) later(.01 + i * .09, () => { const x = clampX(f.x + s * (.95 + i * .75)); iceSpikes(x, .72 + i * .06, rockM, '#c9a273', '#e0a35a'); hitAt(f, x, .5, { dmg: 10, lift: 4.2, big: true, top: .9 }); }); } },
+  temr_u: { nm: 'Уулын нуранги', dur: 1.3, cast: (f, o) => { for (let i = 0; i < 6; i++) later(i * .17, () => rock(f, clampX(o.x + (i === 5 ? 0 : (Math.random() - .5) * 1.2)), i === 5 ? .85 : .36, { dmg: i === 5 ? 11 : 4.6, light: i < 5, lift: i === 5 ? 5 : 1.2, big: i === 5, stun: .5, kb: i === 5 ? 4 : .3, top: 4 })); } },
+  sar_n: { nm: 'Сарны сум', cl: 'push', c0: .02, cs: .32, dur: .6, a0: .22, a1: .22, proj: true, cd: 1.2 },
+  sar_f: { nm: 'Сарны үсрэлт', cl: 'fly', c0: 0, cs: .25, dur: .68, a0: .18, a1: .46, run: 9, dmg: 10, range: 1.15, stun: .5, kb: 5, h: 1.3, big: true, air: 1, tp: 'F', cd: 2, tick: (f, o, dt) => { if (f.act.t > .14 && f.act.t < .48) { burst(f.x, 1.1, 0, 2, '#d9ccff', .4, .4, -.5); if (every(f, .045, dt)) trailGlow(f, '#a98bff'); } } },
+  sar_d: { nm: 'Сарны тойрог', cl: 'spin', c0: .05, cs: .24, dur: .95, a0: .18, a1: .74, multi: .17, dmg: 3.8, range: 1.4, back: true, stun: .4, kb: .4, h: 1.1, light: true, tp: 'F', cd: 2.5, drift: 1.3, tick: f => { const a = f.act; if (!a.v) { a.v = 1; const g = new THREE.Group(), C = [0, 1, 2].map(() => { const c = crescent(.36); g.add(c); return c; }); addFx(g, .75, e => { g.position.set(f.x, 1 + f.y, 0); C.forEach((c, i) => { const q = e.t * 9 + i * 2.094; c.position.set(Math.cos(q) * 1.05, Math.sin(q * .5) * .25, Math.sin(q) * .6); c.rotation.set(1.2, 0, -q); c.children[0].material.opacity = Math.min(1, (.75 - e.t) * 5); }); }); wave(f.x, '#c9b6ff', 3, .6); } if (a.t > .68 && a.v === 1) { a.v = 2; hitAt(f, f.x, 1.45, { dmg: 4, lift: 4.6, big: true, kb: 3 }); } } },
+  sar_u: { nm: 'Мянган сум', dur: 1.3, cast: (f, o) => { for (let i = 0; i < 16; i++) later(i * .065, () => { const last = i === 15, x = clampX(o.x + (last ? 0 : (Math.random() - .5) * 1.3)), g = moonArrow(last ? 1.8 : 1), dx = f.face * 1.7; g.rotation.z = Math.atan2(-4.6, dx); addFx(g, .22, e => { const k = e.t / .22; g.position.set(x - dx * (1 - k), .4 + 4.6 * (1 - k), (i % 3 - 1) * .2); if (k > .85 && !e.h) { e.h = 1; burst(x, .5, 0, 8, '#e4dcff', .8); if (last) { boom(x, .8, '#a98bff', '#ffffff', 1.3); G.shake = .35; } if (i % 2) { if (!last) snd('hit'); hitAt(f, x, .8, { dmg: last ? 9 : 2.7, light: !last, big: last, stun: .5, kb: last ? 5 : 0, lift: last ? 5 : 0, top: 9 }); } } }); }); } },
+  mogo_n: { nm: 'Хорт бөмбөг', cl: 'throw', c0: .02, cs: .31, dur: .68, a0: .27, a1: .27, proj: true, cd: 1.6 },
+  mogo_f: { nm: 'Могойн хатгалт', cl: 'Punch_Cross', c0: .1, cs: .29, cE: .85, dur: .66, a0: .18, a1: .42, run: 9.5, dmg: 7, psn: 3, range: 1.1, stun: .5, kb: 3, h: 1.35, big: true, tp: 'R', cd: 2, tick: (f, o, dt) => { if (f.act.t > .12 && f.act.t < .44) { burst(f.x + f.face * .5, 1.3, 0, 2, '#9dff5a', .4, .4, -.5); if (every(f, .045, dt)) trailGlow(f, '#6fdc3a', 1.2); } } },
+  mogo_d: { nm: 'Хорт манан', cl: 'slam', c0: 0, cs: .34, dur: .86, a0: .3, a1: .3, proj: true, cd: 3.2, cast: f => { const x = clampX(f.x + f.face * 1.35), g = new THREE.Group(), S_ = []; for (let i = 0; i < 9; i++) { const s = spr(glowTex, i % 2 ? '#5fc92a' : '#2f7d1c', .5, 1); g.add(s); S_.push(s); } g.position.set(x, 0, .1); noise(.6, 1400, .25, 'bandpass'); wave(x, '#8dff5a', 2.4); addFx(g, 2.1, (e, dt) => { const k = Math.min(1, e.t / .3) * Math.min(1, (2.1 - e.t) / .5); S_.forEach((s, i) => { const q = e.t * .9 + i * .7; s.position.set(Math.sin(q + i) * .7, .35 + (i % 3) * .38 + Math.sin(q * 1.7) * .12, Math.cos(q) * .25); s.scale.setScalar((.9 + (i % 3) * .3) * (.6 + .4 * k)); s.material.opacity = .42 * k; }); burst(x + (Math.random() - .5) * 1.4, .2, 0, 1, '#a8ff6a', .2, 1.6, -1); if (e.t > (e.n || 0) * .5 + .12) { e.n = (e.n || 0) + 1; hitAt(f, x, .95, { dmg: 3, psn: 2.5, light: true, stun: .28, kb: .2, top: 1.8 }); } }); } },
+  mogo_u: { nm: 'Аварга могой', dur: 1.3, cast: (f, o) => { const s = snake(o, 1.7); s.g.userData.f = f; let n = 0; addFx(new THREE.Object3D(), 1.75, e => { if (o.ko || o.dizzy) return; if (e.t > .25 && e.t < 1.55) { o.stun = Math.max(o.stun, .25); o.vx = 0; if (e.t > .3 + n * .24) { n++; hitAt(f, o.x, .7, { dmg: 3.8, light: true, kb: 0, stun: .4, top: 9 }); } } else if (e.t >= 1.55 && !e.z) { e.z = 1; boom(o.x, 1.1, '#8dff5a', '#ffffff', 1.2); G.shake = .4; hitAt(f, o.x, .7, { dmg: 8, psn: 3, big: true, kb: 5, lift: 4.5, top: 9 }); } }); } },
+  suud_n: { nm: 'Сүүдрийн ир', cl: 'throw', c0: .06, cs: .31, dur: .56, a0: .2, a1: .2, proj: true, cd: 1.2 },
+  suud_f: { nm: 'Сүүдрийн нэвтрэлт', cl: 'rush', c0: 0, cs: .22, dur: .72, a0: .3, a1: .4, dmg: 12, range: 1.7, back: true, stun: .6, kb: 2, h: 1.2, big: true, tp: 'R', cd: 2.3, tick: (f, o) => { const a = f.act; if (a.t > .1 && !a.v) { a.v = 1; f.hid = true; burst(f.x, 1, 0, 30, '#9a4bff', .8, .6, 0); noise(.25, 3200, .25, 'bandpass'); a.ox = f.x; } if (a.t > .26 && a.v === 1) { a.v = 2; const near = Math.abs(o.x - f.x) < 3.6, tx = near ? o.x + f.face * 1.05 : f.x + f.face * 2.6; f.x = clampX(near && Math.abs(tx) > 4.1 ? o.x - f.face * .95 : tx); f.hid = false; f.F.trail.pts.length = 0; f.F.trail.fade = 0; slash((a.ox + f.x) / 2, 1.15, 0, '#c77bff', Math.abs(f.x - a.ox) + 1.2, .3); f.face = o.x > f.x ? 1 : -1; f.vx = 0; burst(f.x, 1, 0, 22, '#9a4bff', .7, .6, 0); } } },
+  suud_d: { nm: 'Сүүдрийн соёо', cl: 'slam', c0: 0, cs: .34, dur: .9, a0: .32, a1: .32, proj: true, cd: 2.7, cast: (f, o) => { const x = clampX(o.x), p = new THREE.Mesh(new THREE.CircleGeometry(.75, 24), new THREE.MeshBasicMaterial({ color: L('#1a0630'), transparent: true, opacity: .85, depthWrite: false })); p.rotation.x = -Math.PI / 2; p.position.set(x, .025, 0); addFx(p, .9, e => { p.scale.setScalar(Math.min(1, e.t / .15)); p.material.opacity = .85 * Math.min(1, (.9 - e.t) / .3); }); wave(x, '#9a4bff', 1.8, .3); later(.24, () => { iceSpikes(x, .95, darkM, '#c77bff', '#9a4bff'); noise(.2, 1800, .3); G.shake = .2; hitAt(f, x, .55, { dmg: 11, lift: 4.6, big: true, top: .9 }); }); } },
+  suud_u: { nm: 'Шөнийн мянган ир', dur: 1.35, cast: (f, o) => { const d = new THREE.Mesh(new THREE.PlaneGeometry(26, 14), new THREE.MeshBasicMaterial({ color: L('#0a0218'), transparent: true, opacity: 0, depthWrite: false, fog: false })); d.position.set(0, 3, -1.6); addFx(d, 1.55, e => { d.material.opacity = .82 * Math.min(1, e.t / .12) * Math.min(1, (1.55 - e.t) / .25); }); f.hid = true; burst(f.x, 1, 0, 30, '#9a4bff', .8, .6, 0); for (let i = 0; i < 8; i++) later(.1 + i * .13, () => { const last = i === 7; if (last) { slash(o.x, 1.1 + o.y, .7, '#ffffff', 5, .4); slash(o.x, 1.1 + o.y, -.7, '#c77bff', 5, .4); G.shake = .45; flash(.15); f.hid = false; } else slash(o.x + (Math.random() - .5) * .3, .8 + Math.random() * .7 + o.y, (i % 2 ? 1 : -1) * (.2 + Math.random() * 1), i % 2 ? '#c77bff' : '#f0d9ff', 3.4, .22); snd('swing'); hitAt(f, o.x, .8, { dmg: last ? 10 : 2.9, light: !last, big: last, stun: .5, kb: last ? 6 : 0, lift: last ? 4.5 : 0, top: 9 }); }); } },
   bars_n: { nm: 'Галт бөмбөг', cl: 'push', c0: .02, cs: .32, dur: .72, a0: .27, a1: .27, proj: true, cd: 1.5 },
   bars_f: { nm: 'Барсын дайралт', cl: 'fly', c0: 0, cs: .25, dur: .72, a0: .2, a1: .5, run: 8.5, dmg: 12, range: 1.15, stun: .5, kb: 6.5, h: 1.2, big: true, air: 1, tp: 'F', cd: 2.2, tick: (f, o, dt) => { if (f.act.t > .15 && f.act.t < .52) { burst(f.x, 1, 0, 3, '#ff8a2a', .3, .6, -1); if (every(f, .045, dt)) trailGlow(f, '#ff6a1a'); } } },
   bars_d: { nm: 'Галын багана', cl: 'slam', c0: 0, cs: .34, dur: .9, a0: .32, a1: .32, proj: true, cd: 2.4, cast: f => { G.shake = .3; for (let i = 0; i < 3; i++) later(.02 + i * .13, () => { const x = clampX(f.x + f.face * (1 + i * .85)); fireCol(x); hitAt(f, x, .55, { dmg: 7, lift: 4.6, big: true, top: 1 }); }); } },
@@ -1139,7 +1252,7 @@ function animate(f, dt) {
   else if (f.win && f.y <= 0) playA(a, 'win_' + id, { f: .25 });
   else if (f.stun > 0) { if (f.y > .12) playA(a, 'Death01', { t: 1.0, sp: 0, f: .08, sn: 0 }); else playA(a, f.hk === 'hit' ? 'hitH' : 'hitB', { re: f.hitN !== a.hn, f: .045, sp: .5 / Math.max(.4, f.stun) }); a.hn = f.hitN; face = 'h'; if (f.frz > 0) dt = 0; }
   else if (f.act) {
-    const A = AT[f.act.type], t = f.act.t, cl = A.cl === 'kick' && (id === 'shon' || id === 'ayan') ? 'round' : A.cl; playA(a, cl, { f: .06, re: f.act !== a.act, sn: A.air || cl === 'air' || cl === 'slide' ? 0 : 1 }); a.act = f.act;
+    const A = AT[f.act.type], t = f.act.t, cl = A.cl === 'kick' && ['shon', 'ayan', 'sar', 'suud'].includes(id) ? 'round' : A.cl; playA(a, cl, { f: .06, re: f.act !== a.act, sn: A.air || cl === 'air' || cl === 'slide' ? 0 : 1 }); a.act = f.act;
     const c = a.c, cE = A.cE || c.dur, e0 = A.run || A.multi ? A.a1 : A.a0; a.t = t < A.a0 ? A.c0 + (A.cs - A.c0) * (t / A.a0) : A.run ? (t < A.a1 ? A.cs + (Math.min(c.dur * .6, .5) - A.cs) * (t - A.a0) / (A.a1 - A.a0) : Math.min(c.dur * .6, .5) + (cE - Math.min(c.dur * .6, .5)) * (t - A.a1) / (A.dur - A.a1)) : A.cs + (cE - A.cs) * Math.pow((t - A.a0) / (A.dur - A.a0), 1.12);
     a.sp = 0; if (t < A.a1 + .12) face = 'a';
   }
@@ -1182,7 +1295,7 @@ function hurt(f, o, A, hx, hy) {
     const was = o.stun > 0 || o.y > .05;
     o.hp -= A.dmg * pw; o.stun = A.stun; o.act = null; o.vx = f.face * A.kb; o.flash = .1; o.crouch = false; o.block = false;
     if (A.lift) o.vy = A.lift;
-    if (A.slow) o.slow = A.slow; o.frz = A.frz || 0; o.hid = false;
+    if (A.slow) o.slow = A.slow; if (A.psn) o.psn = A.psn; o.frz = A.frz || 0; o.hid = false;
     if (A.down && o.y < .05) { o.down = 1.25; o.stun = 0; }
     f.combo = was ? f.combo + 1 : 1; f.comboT = 1.2;
     if (f.combo >= 2) { const c = $('c' + (f.i + 1)); c.textContent = f.combo + ' ЦОХИЛТ'; c.style.color = f.cf.fx; c.classList.add('show'); }
@@ -1225,26 +1338,37 @@ function startFatal() {
     const ice = new THREE.Mesh(new THREE.BoxGeometry(1, 2.2, 1), std('#cfeeff', .05, .1, { transparent: true, opacity: .45, emissive: L('#4fa8e0'), emissiveIntensity: .4 }));
     ice.position.set(l.x, 1.1, 0); ice.scale.setScalar(.01);
     addFx(ice, 1.6, (e) => { ice.scale.setScalar(Math.min(1, e.t / .6)); ice.rotation.y = Math.sin(e.t * 2) * .05; });
+  } else if (id === 'temr') { for (let i = 0; i < 3; i++) later(.35 + i * .25, () => rock(w, l.x + (i - 1) * .5, .3)); later(1.17, () => rock(w, l.x, 1.05));
+  } else if (id === 'mogo') snake(l, 1.95);
+  else if (id === 'sar') {
+    const g = new THREE.Group(), col = new THREE.Mesh(new THREE.CylinderGeometry(.5, .75, 6, 20, 1, true), new THREE.MeshBasicMaterial({ color: L('#8f6bff'), transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })), C = [0, 1, 2, 3].map(() => { const c = crescent(.42); g.add(c); return c; }); col.position.y = 3; g.add(col); g.position.x = l.x;
+    addFx(g, 2, e => { const k = Math.min(1, e.t / .5); col.material.opacity = .3 * k * Math.min(1, (2 - e.t) * 8); C.forEach((c, i) => { const q = e.t * 4 + i * 1.571, R0 = 1.9 * (1 - Math.max(0, e.t - 1.5) * 2); c.position.set(Math.cos(q) * R0, 1.4 + l.y + Math.sin(q * 1.3) * .3, Math.sin(q) * R0 * .5); c.rotation.z = -q * 2; c.scale.setScalar(k); }); burst(l.x + (Math.random() - .5), 3, 0, 1, '#e4dcff', .3, -2, 1); });
+  } else if (id === 'suud') {
+    const g = new THREE.Group(), b = new THREE.Mesh(new THREE.SphereGeometry(1.25, 24, 16), new THREE.MeshBasicMaterial({ color: L('#06010f'), transparent: true, opacity: .86, depthWrite: false })), h = spr(glowTex, '#7a22d8', .9, 4.4); h.position.z = -.6; g.add(h, b);
+    addFx(g, 2, e => { const k = Math.min(1, e.t / .7) * (e.t > 1.75 ? Math.max(.02, 1 - (e.t - 1.75) * 5) : 1); g.position.set(l.x, 1.1 + l.y, 0); b.scale.setScalar(k * (1 + Math.sin(e.t * 18) * .03)); h.scale.setScalar(4.4 * k); const q = Math.random() * 6.28; burst(l.x + Math.cos(q) * 1.6, 1.2 + l.y + Math.sin(q) * 1.6, 0, 1, '#c77bff', .1, 0, 0); });
+    for (let i = 0; i < 6; i++) later(.7 + i * .16, () => { slash(l.x, 1.1 + l.y, (i % 2 ? 1 : -1) * (.3 + i * .15), i % 2 ? '#c77bff' : '#f0d9ff', 3.4, .22); snd('swing'); });
   }
 }
 function stepFatal(dt) {
   const { w, l } = G.fin, id = w.cf.id, t = G.ft;
-  const hitAt = { bars: 2.0, shon: 1.8, chon: 1.6, ayan: 1.7 }[id];
+  const hitAt = { bars: 2.0, shon: 1.8, chon: 1.6, ayan: 1.7, temr: 1.5, sar: 1.9, mogo: 1.9, suud: 1.9 }[id];
   if (t < hitAt) {
     if (id === 'shon') {
       l.y = Math.min(3, t * 2); l.F.root.rotation.y += dt * 14;
       for (let k = 0; k < 4; k++) { const a = T * 8 + k * 1.6, r = .5 + k * .15; burst(l.x + Math.cos(a) * r, l.y + .3 + k * .35, Math.sin(a) * r * .5, 1, '#7ff5e6', .1, 1, 0); }
       G.cine.y = 1.3 + l.y * .6;
     }
+    if (id === 'sar' || id === 'suud') { l.y = Math.min(.8, t * .7); l.spin = (l.spin || 0) + dt * (id === 'suud' ? 5 : 2); }
     if (id === 'chon' && t > .6 && !l.frost) { l.frost = true; for (const m of l.F.mats) { m.emissive = L('#5fb8ff'); m.emissiveIntensity = .5; } }
     if (id === 'ayan') { for (const bt of [.3, .7, 1.1, 1.5]) if (t >= bt && t - dt < bt) { addFx(boltObj(l.x + (Math.random() - .5) * .3), .25, (e) => { e.obj.visible = Math.floor(e.t * 30) % 2 === 0; }); G.shake = .4; snd('bolt'); vib(30); burst(l.x, 1.2, 0, 25, '#fff2a8', 1.2); flash(.25); } }
   }
   if (t >= hitAt && t - dt < hitAt) {
     if (id === 'bars' || id === 'ayan') { l.char = true; for (const m of l.F.mats) { m.color = L('#1a1210'); m.emissive = L('#3a1004'); m.emissiveIntensity = .6; } }
     if (id === 'chon') { burst(l.x, 1.1, 0, 90, '#e9f7ff', 1.6); burst(l.x, .6, 0, 50, '#7fc4ff', 1.2); }
+    l.spin = 0; if (id === 'temr') { burst(l.x, .8, 0, 60, '#c9a273', 1.8); burst(l.x, .5, 0, 40, '#8a6a48', 1.4); } if (id === 'sar') { boom(l.x, 1.3 + l.y, '#a98bff', '#ffffff', 1.8); flash(.35); } if (id === 'mogo') boom(l.x, 1.1, '#8dff5a', '#ffffff', 1.6); if (id === 'suud') { boom(l.x, 1.2, '#9a4bff', '#ffffff', 1.8); flash(.2); }
     knock(l, w.face); if (id === 'shon') { l.vy = -2; l.vx = w.face * 5; }
     snd('ko'); vib(90); G.shake = .5;
-    banner(w.cf.fin, w.cf.name + '-ын дуусгалт', 3);
+    banner(w.cf.fin, w.cf.name + ' дуусгалаа', 3);
   }
   if (t > hitAt + 2.6) { G.state = 'ko'; G.endT = .6; w.lock = false; w.win = true; G.cine = null; app.classList.remove('cine'); }
 }
@@ -1275,7 +1399,7 @@ function updF(f, o, ip, dt) {
   f.cd = Math.max(0, f.cd - dt); f.flash = Math.max(0, f.flash - dt); f.slow = Math.max(0, f.slow - dt);
   if (f.comboT > 0) { f.comboT -= dt; if (f.comboT <= 0) { f.combo = 0; $('c' + (f.i + 1)).classList.remove('show'); } }
   const ground = f.y <= 0 && f.vy <= 0, spd = f.cf.spd * (f.slow > 0 ? .55 : 1);
-  let target = idle(f), k = 12, tilt = 0; if (f.frz > 0) f.frz -= dt; if (!f.act) f.hid = false;
+  let target = idle(f), k = 12, tilt = 0; if (f.frz > 0) f.frz -= dt; if (f.psn > 0) { f.psn -= dt; if (G.state === 'fight') f.hp = Math.max(1, f.hp - 2 * dt); if (Math.random() < dt * 14) burst(f.x + (Math.random() - .5) * .4, .8 + Math.random() * .8 + f.y, .1, 1, '#9dff5a', .15, 1.2, -1); } if (!f.act) f.hid = false;
   if (f.ko) {
     f.vy -= 14 * dt; const air = f.y > 0; f.y = Math.max(0, f.y + f.vy * dt); if (air && f.y <= 0) { G.shake = Math.max(G.shake, .22); noise(.3, 500, .4); for (let q = 0; q < 3; q++) burst(f.x - f.face * q * .6, .06, 0, 6, '#7a6248', .5, .8); }
     f.x += f.vx * dt; if (f.y <= 0) f.vx *= Math.pow(.86, dt * 60); target = f.y > .02 ? PS.fall : PS.lie; k = f.y > .02 ? 14 : 9; tilt = -1.52;
@@ -1339,7 +1463,7 @@ function updF(f, o, ip, dt) {
   if (F.rig) animate(f, dt); else applyPose(F, f.pose, 0);
   F.root.visible = !f.hid; F.blob.visible = !f.hid && !+O.gfx;
   trailTick(F.trail, f.act && TIP[f.act.type] && f.act.t > AT[f.act.type].a0 * .6 && f.act.t < Math.min(.45, AT[f.act.type].a1 + .05) ? F.tips[tipOf(F, TIP[f.act.type])] : null, dt);
-  if (!f.char && !f.frost) { const fl = f.flash > 0 ? f.flash / .1 : 0, sl = f.frz > 0 ? .5 : f.slow > 0 ? .14 : 0, rg = f.rage >= 100 ? .05 + .04 * Math.sin(T * 8) : 0; for (const m of F.mats) m.emissive.setRGB(fl * .1 + rg, fl * .05 + sl * .35 + rg * .6, fl * .06 + sl); }
+  if (!f.char && !f.frost) { const fl = f.flash > 0 ? f.flash / .1 : 0, sl = f.frz > 0 ? .5 : f.slow > 0 ? .14 : 0, rg = f.rage >= 100 ? .05 + .04 * Math.sin(T * 8) : 0; for (const m of F.mats) m.emissive.setRGB(fl * .1 + rg, fl * .05 + sl * .35 + rg * .6 + (f.psn > 0 ? .07 : 0), fl * .06 + sl); }
 }
 
 const tipOf = (F, k) => F.mir ? (k === 'R' ? 'L' : k === 'L' ? 'R' : 'F2') : k;
@@ -1393,10 +1517,11 @@ function step(dt) {
       if (p.t > .9) p.life = 0;
     } else {
       p.x += p.vx * dt; p.obj.position.x = p.x;
+      if (p.rot) { p.rot.rotation.z -= p.vx * dt * 2; p.rot.rotation.x += dt * 3; }
       if (p.halo) p.halo.scale.setScalar(1 + Math.sin(T * 30) * .12);
       if (p.type === 'shon') p.obj.scale.setScalar((1 + p.t * .4) * p.z);
       burst(p.x - Math.sign(p.vx) * .2, p.y + (Math.random() - .5) * .2, 0, 1, own.cf.fx, .15, .3, 0);
-      if (!tgt.ko && tgt.down <= 0 && Math.abs(p.x - tgt.x) < p.r && tgt.y < 1.2 && !(tgt.crouch && p.type === 'bars' && false)) { p.life = 0; hurt(own, tgt, { dmg: p.dmg, stun: p.stun, kb: p.kb, slow: p.slow, big: true, proj: true, down: p.down }, p.x, p.y); }
+      if (!tgt.ko && tgt.down <= 0 && Math.abs(p.x - tgt.x) < p.r && tgt.y < 1.2 && !(tgt.crouch && p.type === 'bars' && false)) { p.life = 0; hurt(own, tgt, { dmg: p.dmg, stun: p.stun, kb: p.kb, slow: p.slow, psn: p.psn, big: true, proj: true, down: p.down }, p.x, p.y); }
       for (const q of projs) if (q !== p && q.owner !== p.owner && q.type !== 'ayan' && q.life > 0 && Math.abs(q.x - p.x) < .4) { p.life = q.life = 0; burst(p.x, p.y, 0, 30, '#ffffff', 1.2); snd('block'); }
       if (Math.abs(p.x) > 6) p.life = 0;
     }
@@ -1476,26 +1601,14 @@ function loop(now) {
   if (G.slowT > 0) G.slowT -= dt; step(G.slowT > 0 && !G.paused ? dt * .32 : dt); if (G.state !== 'select') hud(); render();
 }
 
-/* ---------- хөрөг зураг ---------- */
-const PT = {};
-function portrait(i) {
-  const cf = CFG[i]; if (PT[cf.id] || !HUMAN || !MOVES_OK) return; const live = fighters.find(f => f.cf === cf), F = live ? live.F : mkFighter(cf, 0).F; if (!live) scene.remove(F.root, F.blob, F.trail.me);
-  const S = 160, rt = new THREE.WebGLRenderTarget(S, S), sc = new THREE.Scene(), par = F.root.parent, pr = [F.root.rotation.y, F.root.position.clone(), F.root.visible, F.mir]; rt.texture.encoding = R.outputEncoding;
-  sc.background = L(cf.cloth2).lerp(L(cf.fx), .22); sc.add(new THREE.HemisphereLight(0xffffff, 0x665544, .75)); const d = new THREE.DirectionalLight(0xfff0dd, 1.25); d.position.set(1.5, 2, 3); sc.add(d, F.root);
-  F.root.visible = true; F.mir = false; F.root.position.set(0, 0, 0); F.root.rotation.y = .32; driveRig(F, at('Idle_Loop@0'), 1); F.root.updateMatrixWorld(true); const h = F.rig.bones[BI.Head].b.getWorldPosition(new THREE.Vector3()), c = new THREE.PerspectiveCamera(20, 1, .1, 9); c.position.set(h.x, h.y + .16, h.z + 1.55); c.lookAt(h.x, h.y + .13, h.z);
-  const sh = R.shadowMap.enabled; R.setRenderTarget(rt); R.render(sc, c); const px = new Uint8Array(S * S * 4); R.readRenderTargetPixels(rt, 0, 0, S, S, px); R.setRenderTarget(null); rt.dispose(); if (par) par.add(F.root); else sc.remove(F.root);
-  F.root.rotation.y = pr[0]; F.root.position.copy(pr[1]); F.root.visible = pr[2]; F.mir = pr[3];
-  const cv = document.createElement('canvas'); cv.width = cv.height = S; const x = cv.getContext('2d'), im = x.createImageData(S, S); for (let y = 0; y < S; y++) im.data.set(px.subarray((S - 1 - y) * S * 4, (S - y) * S * 4), y * S * 4); for (let k = 3; k < im.data.length; k += 4) im.data[k] = 255; x.putImageData(im, 0, 0);
-  PT[cf.id] = cv.toDataURL('image/jpeg', .88); document.documentElement.style.setProperty('--pt-' + cf.id, 'url(' + PT[cf.id] + ')');
-}
-function portraits(i = 0) { if (i > 3) return; if (G.state === 'select' || fighters.some(f => f.cf === CFG[i])) portrait(i); setTimeout(() => portraits(i + 1), 60); }
+for (const c of CFG) document.documentElement.style.setProperty('--pt-' + c.id, 'url(img/' + c.id + '.jpg)');
 const skillRows = id => [['C', '_n'], ['▶ + C', '_f'], ['▼ + C', '_d'], ['Эрч + C', '_u']].map(([k, x]) => `<span class="k sq">${k}</span><span>${AT[id + x].nm}</span>`).join('');
 
 /* ---------- menus ---------- */
 function buildPick() {
   let doneT = []; try { doneT = JSON.parse(localStorage.getItem('tt3d.tower') || '[]'); } catch (e) {}
   const mk = (id, sel, withRnd) => {
-    $(id).innerHTML = (withRnd ? `<button type="button" class="rnd" data-i="-1"><b>Хамаагүй</b><small>Хэн гарахыг мэдэхгүй</small></button>` : '') + CFG.map((c, i) => `<button type="button" data-i="${i}" style="--a:${c.fx};--p:var(--pt-${c.id})" class="pf"><b>${c.name}</b><small>${c.sp}${!withRnd && doneT.includes(c.id) ? ' · аян дууссан' : ''}</small></button>`).join('');
+    $(id).innerHTML = (withRnd ? `<button type="button" class="rnd" data-i="-1" aria-label="Хамаагүй"><b>?</b></button>` : '') + CFG.map((c, i) => `<button type="button" aria-label="${c.name}" data-i="${i}" style="--a:${c.fx};--p:var(--pt-${c.id})" class="pf"><b>${c.name}</b><small>${c.sp}${!withRnd && doneT.includes(c.id) ? ' · аян дууссан' : ''}</small></button>`).join('');
     $(id).querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
       const i = +b.dataset.i;
       if (id === 'pk1') { SEL.p1 = i; if (SEL.p2 === i) SEL.p2 = -1; } else SEL.p2 = i;
@@ -1509,13 +1622,13 @@ function buildPick() {
 function syncPick() {
   $('skl').innerHTML = skillRows(CFG[SEL.p1].id);
   const c = CFG[SEL.p1], v = x => Math.round(x * 100) + '%'; $('stats').innerHTML = '<span>Хурд</span><i style="--v:' + v((c.spd - .7) / .5) + '"></i><span>Хүч</span><i style="--v:' + v((c.pow - .7) / .5) + '"></i>';
-  $('modes').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.m === +SEL.mode)); $('pk2').hidden = !!SEL.mode; $('pk2').style.display = SEL.mode ? 'none' : ''; $('h2o').textContent = SEL.mode ? 'Аян' : 'Өрсөлдөгч'; $('twInfo').hidden = !SEL.mode;
+  $('modes').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.m === +SEL.mode)); $('pk2').hidden = !!SEL.mode; $('pk2').style.display = SEL.mode ? 'none' : ''; $('h2o').textContent = SEL.mode ? 'Аян' : 'Өрсөлдөгч: ' + (SEL.p2 < 0 ? 'хамаагүй' : CFG[SEL.p2].name); $('twInfo').hidden = !SEL.mode;
   $('pk1').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.i === SEL.p1));
   $('pk2').querySelectorAll('button').forEach(b => { const i = +b.dataset.i; b.classList.toggle('on', i === SEL.p2); b.disabled = i === SEL.p1; b.style.opacity = i === SEL.p1 ? .35 : 1; });
 }
 function showSelect() { app.classList.remove('cine'); G.state = 'select'; G.paused = true; G.tw = null; SEL.view = 0; showT = .9; camPos.set(1, 1.3, 6); G.cine = null; app.classList.add('menu'); $('over').hidden = true; $('menu').hidden = true; $('select').hidden = false; buildFighters(); }
 function openMenu() {
-  { const c = CFG[SEL.p1]; $('hsN').textContent = c.name + '-ын чадварууд'; $('hsL').innerHTML = skillRows(c.id); } if (G.state === 'select' || G.state === 'over') { $('menu').hidden = false; return; } G.paused = true; $('menu').hidden = false; for (const k in held) press(k, false); }
+  { const c = CFG[SEL.p1]; $('hsN').textContent = c.name + ': чадварууд'; $('hsL').innerHTML = skillRows(c.id); } if (G.state === 'select' || G.state === 'over') { $('menu').hidden = false; return; } G.paused = true; $('menu').hidden = false; for (const k in held) press(k, false); }
 function closeMenu() { $('menu').hidden = true; if (G.state !== 'select' && G.state !== 'over') G.paused = false; }
 $('gear').addEventListener('click', openMenu);
 $('help2').addEventListener('click', openMenu);
@@ -1523,7 +1636,7 @@ $('resume').addEventListener('click', closeMenu);
 $('restart').addEventListener('click', () => { $('menu').hidden = true; if (G.state === 'select') return; $('over').hidden = true; app.classList.remove('menu'); startMatch(); });
 $('quit').addEventListener('click', showSelect);
 $('modes').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; SEL.mode = +b.dataset.m; SEL.view = 0; try { localStorage.setItem('tt3d.sel', JSON.stringify(SEL)); } catch (e) {} syncPick(); });
-function newTower() { const l = [0, 1, 2, 3].filter(i => i !== SEL.p1); for (let i = 2; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[l[i], l[j]] = [l[j], l[i]]; } G.tw = { list: l, i: 0 }; }
+function newTower() { const l = CFG.map((c, i) => i).filter(i => i !== SEL.p1); for (let i = l.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[l[i], l[j]] = [l[j], l[i]]; } G.tw = { list: l.slice(0, 3), i: 0 }; }
 $('go').addEventListener('click', () => { au(); G.tw = null; if (SEL.mode) newTower(); $('select').hidden = true; app.classList.remove('menu'); G.round = 1; G.wins = [0, 0]; buildFighters(); startRound(); });
 $('again').addEventListener('click', () => { au(); if (G.tw && G.adv) { if (G.tw.i >= 2) newTower(); else G.tw.i++; } G.adv = false; $('over').hidden = true; app.classList.remove('menu'); startMatch(); });
 $('change').addEventListener('click', showSelect);
@@ -1532,10 +1645,14 @@ document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click
   $('tab-help').hidden = b.dataset.tab !== 'help'; $('tab-opts').hidden = b.dataset.tab !== 'opts';
 }));
 document.querySelectorAll('.seg[data-o]').forEach(s => s.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { O[s.dataset.o] = +b.dataset.v; saveO(); applyO(); })));
+/* утсанд апп болгож суулгах */
+{ let ev = null; const ib = $('inst'); addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; ib.hidden = false; }); addEventListener('appinstalled', () => { ib.hidden = true; ev = null; });
+  ib.addEventListener('click', () => { if (!ev) return; ev.prompt(); ev = null; ib.hidden = true; });
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {}); }
 $('fs').addEventListener('click', () => { try { const p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) {} });
 
 resize(); applyO(); buildPick();
-loadHuman().then(h => { HUMAN = h; showSelect(); applyO(); $('load').remove(); setTimeout(portraits, 120); requestAnimationFrame(loop); });
+loadHuman().then(h => { HUMAN = h; showSelect(); applyO(); $('load').remove(); requestAnimationFrame(loop); });
 window.TT = { get HUMAN() { return HUMAN; }, R, perf, get RS() { return RS; }, scene, step, render, G, get fighters() { return fighters; }, held, edge, startMatch, SEL };
 }
 }
